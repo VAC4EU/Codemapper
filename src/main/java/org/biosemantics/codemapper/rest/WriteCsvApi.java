@@ -316,7 +316,7 @@ public class WriteCsvApi {
       if (arg == null) {
         arg = "";
       }
-      if (arg.contains("\"") || arg.contains(",")) {
+      if (arg.contains("\"") || arg.contains(",") || arg.contains("\n") || arg.contains("\r")) {
         args1[i] = "\"" + arg.replaceAll("\"", "\"\"") + "\"";
       } else {
         args1[i] = arg;
