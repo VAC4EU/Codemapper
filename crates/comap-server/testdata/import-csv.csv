@@ -1,0 +1,16 @@
+coding_system,concept,code,code_name,tags,event_abbreviation,system,type,review1_author,review1_timestamp,review1_content,review2_author,review2_timestamp,review2_content
+ICD10CM,C0494290,E11.9,Type 2 diabetes mellitus without complications,narrow,,,,Alice,2024-01-02,Checked against SNOMED,,,
+ICD10CM,C0011860,E11.9,Type 2 diabetes mellitus without complications,possible,,,,,,,,,
+ICD10CM,C0085580,I10,Essential (primary) hypertension,narrow,,,,,,,,,
+ICD10CM,C0004096+C2887465,J45.909,"Unspecified asthma, uncomplicated",possible,,,,,,,,,
+ICD10CM,C0085580,U07.1,COVID-19,narrow,,,,Bob,,Concept looks wrong,,,
+ICD10CM,C0011860,E11.99X,Made-up code with a concept,possible,,,,,,,,,
+ICD10CM,,ZZZ.1,Made-up code without a concept,narrow,,,,,,,,,
+ICD10,C0011860,E11,Type 2 diabetes mellitus,narrow,,,,,,,,,
+ICD10,C0011860,E11.9,Type 2 diabetes mellitus without complications,narrow,,,,,,,,,
+ICD10,C5554039,U07.1,"COVID-19, virus identified",narrow,,,,,,,,,
+ICD10,C0085580,I10,Essential (primary) hypertension,narrow,TESTIMP,,,,,,,,
+ICD9CM,C0085580,401.9,Unspecified essential hypertension,narrow,,,,Alice,2024-01-02,First round,Bob,2024-02-03,Second round
+ICD9CM,C0375113,250.00,Diabetes mellitus type II,narrow,OTHER,SYS,TYPE,,,,,,
+MYVOC,C0085580,M1,Custom hypertension code,narrow,,,,,,,,,
+MYVOC,,M2,,,,,,,,,,,

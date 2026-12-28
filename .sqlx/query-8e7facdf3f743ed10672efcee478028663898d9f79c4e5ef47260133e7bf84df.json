@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT review_reset_mark_read($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "review_reset_mark_read",
+        "type_info": "Void"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "8e7facdf3f743ed10672efcee478028663898d9f79c4e5ef47260133e7bf84df"
+}

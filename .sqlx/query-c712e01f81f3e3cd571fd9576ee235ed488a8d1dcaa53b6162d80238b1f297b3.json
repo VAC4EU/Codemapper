@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT name AS \"series!\",\n                      version AS \"version!\",\n                      description,\n                      origin AS \"origin!: Json<VocabularyOrigin>\",\n                      (SELECT COUNT(*) FROM codes     WHERE vocabulary_id = $1) AS \"codes!\",\n                      (SELECT COUNT(*) FROM relations WHERE vocabulary_id = $1) AS \"relations!\"\n               FROM vocabularies_series\n               WHERE vocabulary_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "series!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "version!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "origin!: Json<VocabularyOrigin>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "codes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "relations!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "c712e01f81f3e3cd571fd9576ee235ed488a8d1dcaa53b6162d80238b1f297b3"
+}

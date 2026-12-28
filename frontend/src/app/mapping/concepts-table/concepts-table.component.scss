@@ -1,0 +1,60 @@
+.conceptCode {
+  font-size: small;
+}
+
+.mat-mdc-cell {
+  vertical-align: top;
+}
+
+$pad: calc((var(--mat-checkbox-state-layer-size) - 18px) / 2);
+
+.tag, .code, .concept, .comment {
+    padding: $pad;
+}
+
+td.column-concept-codes {
+  white-space: nowrap;
+}
+
+th.select {
+    width: 0px;
+}
+
+.table-container {
+  width: 100%;
+  overflow: auto;
+}
+
+.table-container:not(.concepts-dialog .table-container) {
+  height: calc(100vh - 19em);
+}
+
+table {
+  width: auto;
+}
+
+::ng-deep tr[mat-row] {
+  transition: background-color 2s ease-out;
+}
+
+::ng-deep tr.highlighted {
+  background-color: #e3f2fd !important;
+  transition: none;
+}
+td.concept {
+  min-width: 20em;
+
+  ::ng-deep mapping-concept {
+    display: block;
+    max-width: 40em;
+  }
+
+  ::ng-deep .concept {
+    display: inline;
+    white-space: normal;
+  }
+
+  ::ng-deep .conceptId {
+    white-space: nowrap;
+  }
+}

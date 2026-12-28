@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(quote_literal(code) ORDER BY code))[1:5], '{}') AS \"examples!\"\n               FROM codes\n               WHERE vocabulary_id = $1 AND (code = '' OR code <> btrim(code))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "39e35d590dc9e9e241119ccda86cb83c522951779d969b67c05467c13d85a2ca"
+}

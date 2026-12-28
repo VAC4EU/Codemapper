@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cd.shortkey, cd.name, cd.status, cd.meta::TEXT AS \"meta!\", cd.description\n               FROM projects p\n               INNER JOIN case_definitions cd ON cd.project_id = p.id\n               WHERE p.name = $1 AND (cd.status IS NULL OR cd.status != 'DELETED')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "shortkey",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "meta!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "description",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      null,
+      false
+    ]
+  },
+  "hash": "bf0a787e74fec4bdd242ff98f40928e7cabc2c9ca9f1ad1008d1360e01128b6b"
+}

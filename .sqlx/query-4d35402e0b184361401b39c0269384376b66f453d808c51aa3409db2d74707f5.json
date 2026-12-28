@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.version, u.username AS author, r.timestamp::TEXT AS \"timestamp!\", r.summary\n               FROM case_definition_revisions r\n               INNER JOIN case_definitions cd ON r.case_definition_id = cd.id\n               INNER JOIN users u ON u.id = r.user_id\n               WHERE cd.shortkey = $1\n               ORDER BY r.version DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "author",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "timestamp!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "summary",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      false
+    ]
+  },
+  "hash": "4d35402e0b184361401b39c0269384376b66f453d808c51aa3409db2d74707f5"
+}

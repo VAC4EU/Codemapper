@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(quote_literal(name) ORDER BY name))[1:5], '{}') AS \"examples!\"\n               FROM vocabulary_series\n               WHERE name !~ '^[A-Z][A-Z0-9_.]*$'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "093584fadfa25425052aee74960ae1fac0fb7d71b78524d50f18cf03045d8c9e"
+}

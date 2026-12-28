@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT code1_id AS \"parent!: CodeId\", code2_id AS \"child!: CodeId\"\n               FROM relations\n               WHERE vocabulary_id = $1 AND type = 'PC' AND code1_id <> code2_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "parent!: CodeId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "child!: CodeId",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "f55e2cf316c164da90b5e0726fac1fc988b63cfeef46d60e4372ec1658c14beb"
+}

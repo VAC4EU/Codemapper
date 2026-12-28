@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE review_message m SET content = $4 FROM users u WHERE m.id = $1 AND m.topic_id = $2 AND u.id = m.author_id AND u.username = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int4",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5d3a5d01adc2686fc277c83be412c45fd0ba9b55def17a81376f58dcc1c1f118"
+}

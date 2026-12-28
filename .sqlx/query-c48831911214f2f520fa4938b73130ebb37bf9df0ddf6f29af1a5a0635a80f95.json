@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT r.version AS \"version!\", r.mapping::TEXT AS \"mapping!\",\n                 r.mapping ->> 'formatVersion' AS format_version,\n                 r.mapping #>> '{meta,formatVersion}' AS version_v1,\n                 r.timestamp::TEXT AS \"timestamp!\", r.summary AS \"summary!\", u.username\n               FROM (SELECT r.*\n                     FROM case_definitions cd\n                     INNER JOIN case_definition_revisions r ON r.case_definition_id = cd.id\n                     WHERE cd.shortkey = $1 AND ($2::int4 IS NULL OR r.version = $2)\n                     ORDER BY r.version DESC LIMIT 1) r\n               INNER JOIN users u ON u.id = r.user_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "mapping!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "format_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "version_v1",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "timestamp!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "summary!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "username",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      null,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "c48831911214f2f520fa4938b73130ebb37bf9df0ddf6f29af1a5a0635a80f95"
+}

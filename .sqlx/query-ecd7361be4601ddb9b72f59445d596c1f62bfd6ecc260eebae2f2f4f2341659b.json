@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c1.code AS code1, c2.code AS code2, r.type::text AS \"type!\"\n               FROM relations r\n               JOIN codes c1 ON c1.code_id = r.code1_id\n               JOIN codes c2 ON c2.code_id = r.code2_id\n               WHERE r.vocabulary_id = $1\n               ORDER BY r.type, c1.code, c2.code",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code1",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "code2",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "type!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "ecd7361be4601ddb9b72f59445d596c1f62bfd6ecc260eebae2f2f4f2341659b"
+}

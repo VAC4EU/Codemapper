@@ -1,0 +1,15 @@
+description = """
+Migration. The server has the new version `2025`. `B` is in `C0000001` in
+`2024` and `2025` but not in the mapping, as in mappings of the old format.
+
+- Version `2025` added
+- `A` in `2025` too
+- `B` added in `2024` and `2025` to `C0000001`, disabled
+"""
+migration = true
+
+[changes]
+ICD10CM = [
+    "Added(2025, B)",
+    "Added(2024, B)",
+]

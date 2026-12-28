@@ -1,0 +1,40 @@
+[workspace]
+members = ["crates/comap-shared", "crates/comap-codes", "crates/comap-app", "crates/comap-cli", "crates/comap-server"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+comap-app = { path = "crates/comap-app" }
+comap-codes = { path = "crates/comap-codes" }
+comap-shared = { path = "crates/comap-shared" }
+
+anyhow = "1"
+argon2 = "0.5"
+axum = "0.8"
+axum-extra = { version = "0.10", features = ["form", "query"] }
+axum-login = "0.18.0"
+chrono = "0.4"
+clap = { version = "4.6", features = ["derive", "env"] }
+csv = "1.4.0"
+dotenvy = "0.15.7"
+flate2 = "1.1"
+futures = "0.3.32"
+reqwest = { version = "0.12", features = ["json", "multipart", "cookies"] }
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
+serde_path_to_error = "0.1"
+sha2 = "0.10"
+sqlx = { version = "0.8", features = ["runtime-tokio", "postgres", "macros", "json"] }
+strum = { version = "0.28.0", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"
+tower-http = { version = "0.6", features = ["trace", "compression-gzip", "compression-zstd", "request-id"] }
+tower-sessions-sqlx-store = { version = "0.15.0", default-features = false, features = ["postgres"] }
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+ts-rs = { version = "12", features = ["serde-compat"] }
+utoipa = { version = "5.5.0", features = ["axum_extras"] }

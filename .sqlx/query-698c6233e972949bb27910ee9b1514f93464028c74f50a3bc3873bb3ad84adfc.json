@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.name, up.role AS \"role?\"\n               FROM users u\n               INNER JOIN users_projects up ON up.user_id = u.id\n               INNER JOIN projects p ON p.id = up.project_id\n               WHERE u.username = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "role?",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "698c6233e972949bb27910ee9b1514f93464028c74f50a3bc3873bb3ad84adfc"
+}

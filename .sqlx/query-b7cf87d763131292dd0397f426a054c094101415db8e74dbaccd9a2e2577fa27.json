@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                   (SELECT COUNT(*) FROM codes WHERE vocabulary_id = $1) AS \"codes!\",\n                   (SELECT COUNT(*) FROM vocs_codes_terms WHERE vocabulary_id = $1) AS \"terms!\",\n                   (SELECT COUNT(*) FROM relations WHERE vocabulary_id = $1 AND type = 'PC') AS \"pc_relations!\",\n                   (SELECT COUNT(*) FROM codes c\n                    LEFT JOIN hierarchies h ON h.child_id = c.code_id\n                    WHERE c.vocabulary_id = $1 AND h.child_id IS NULL) AS \"roots!\",\n                   (SELECT COUNT(DISTINCT concept_id) FROM codes_concepts WHERE vocabulary_id = $1) AS \"concepts!\",\n                   (SELECT COUNT(*) FROM codes_concepts WHERE vocabulary_id = $1) AS \"code_concepts!\",\n                   (SELECT COUNT(*) FROM codes\n                    LEFT JOIN code_concepts USING (code_id)\n                    WHERE vocabulary_id = $1 AND concept_id IS NULL) AS \"codes_without_concept!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "codes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "terms!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "pc_relations!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "roots!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "concepts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "code_concepts!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "codes_without_concept!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "b7cf87d763131292dd0397f426a054c094101415db8e74dbaccd9a2e2577fa27"
+}

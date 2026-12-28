@@ -1,0 +1,107 @@
+<div class="title">
+  <h1 mat-dialog-title>
+    Download {{numMappings}} mapping{{numMappings == 1 ? '' : 's'}}
+  </h1>
+  <button mat-icon-button mat-dialog-close><mat-icon>close</mat-icon></button>
+</div>
+
+<div class="inputs" mat-dialog-content>
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input #filename matInput [value]="defaultFilename()">
+  </mat-form-field>
+
+  <mat-tab-group>
+    <mat-tab label="Codelist">
+      <div class="tab-content">
+        <p>
+          <span class="download-row">
+            <button mat-raised-button enabled="enabled" (click)="download('codelist', filename.value)"
+              color="primary"><mat-icon>download</mat-icon>Codelist</button>
+            @if (done.codelist()) {
+              <mat-icon fontIcon="download_done"></mat-icon> (Finished download)
+            }
+          </span>
+          <br /><br />
+          The codelist generated from the selected mappings. The download may
+          take some time, especially when descendant codes are included. Press
+          the escape key to cancel the download.
+        </p>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Options</mat-panel-title>
+            <mat-panel-description>
+              coding systems {{summary(selectedCodingSystems, codingSystemOptions)}},
+              tags {{summary(selectedTags, tagSelectOptions)}}
+              @if (data.includeDescendants != IncludeDescendants.No) {
+                , descendant codes {{summary(descendantCodingSystems, codingSystemOptions)}}
+              }
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          <div class="options-content">
+            <mat-form-field floatLabel="always">
+              <mat-label>Coding systems</mat-label>
+              <mat-select [(ngModel)]="selectedCodingSystems" multiple placeholder="None">
+                <div class="select-all">
+                  <button mat-button (click)="selectedCodingSystems = selectAll(selectedCodingSystems, codingSystemOptions)">All</button>
+                  <button mat-button (click)="selectedCodingSystems = selectNone(selectedCodingSystems, codingSystemOptions)">None</button>
+                </div>
+                <mat-select-trigger>{{selectedCodingSystems.join(', ')}}</mat-select-trigger>
+                @for (id of codingSystemOptions; track id) {
+                  <mat-option [value]="id">{{id}} <small>{{codingSystemDescriptions[id]}}</small></mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field floatLabel="always">
+              <mat-label>Tags</mat-label>
+              <mat-select [(ngModel)]="selectedTags" multiple placeholder="None">
+                <div class="select-all">
+                  <button mat-button (click)="selectedTags = selectAll(selectedTags, tagSelectOptions)">All</button>
+                  <button mat-button (click)="selectedTags = selectNone(selectedTags, tagSelectOptions)">None</button>
+                </div>
+                <mat-option [value]="NO_TAG"><em>(untagged)</em></mat-option>
+                @for (tag of tagOptions; track tag) {
+                  <mat-option [value]="tag">{{tag}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            @if (data.includeDescendants != IncludeDescendants.No) {
+              <mat-form-field floatLabel="always">
+                <mat-label>Include descendant codes</mat-label>
+                <mat-select [(ngModel)]="descendantCodingSystems" multiple placeholder="None">
+                  <div class="select-all">
+                    <button mat-button (click)="descendantCodingSystems = selectAll(descendantCodingSystems, codingSystemOptions)">All</button>
+                    <button mat-button (click)="descendantCodingSystems = selectNone(descendantCodingSystems, codingSystemOptions)">None</button>
+                  </div>
+                  <mat-select-trigger>{{descendantCodingSystems.join(', ')}}</mat-select-trigger>
+                  @for (id of codingSystemOptions; track id) {
+                    <mat-option [value]="id">{{id}} <small>{{codingSystemDescriptions[id]}}</small></mat-option>
+                  }
+                </mat-select>
+                @if (data.includeDescendants == IncludeDescendants.PerMapping) {
+                  <mat-hint>The coding systems with descendant codes, for mappings configured to include them.</mat-hint>
+                }
+              </mat-form-field>
+            }
+          </div>
+        </mat-expansion-panel>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Metadata">
+      <div class="tab-content">
+        <p>
+          <span class="download-row">
+            <button mat-raised-button enabled="enabled" (click)="download('metadata', filename.value)"
+              color="primary"><mat-icon>download</mat-icon>Mappings metadata</button>
+            @if (done.metadata()) {
+              <mat-icon fontIcon="download_done"></mat-icon> (Finished download)
+            }
+          </span>
+          <br /><br />
+          Versions, configurations, coding systems, and links of the selected mappings.
+        </p>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>

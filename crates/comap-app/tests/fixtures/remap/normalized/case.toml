@@ -1,0 +1,12 @@
+description = """
+The server has the new version `2025`, which has the custom code `P` of m1.
+
+- Version `2025` added
+- `P` in `2025` as regular meaning 0, with the state of the custom code
+  (disabled, `narrow`); `2024` stays custom
+"""
+
+[changes]
+ICD10CM = [
+    "Normalized(2025, P)",
+]

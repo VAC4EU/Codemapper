@@ -1,0 +1,4 @@
+description = """
+The mapping has no version of `ICD10CM`.
+"""
+error = "the server has none of the versions of ICD10CM"

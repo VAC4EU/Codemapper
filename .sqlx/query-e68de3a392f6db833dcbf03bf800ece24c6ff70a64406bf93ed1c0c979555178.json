@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT topic_id FROM review_new_topic_shortkey($1::TEXT::shortkey, $2, $3, $4, $5, $6, $7::TEXT)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "topic_id",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bpchar",
+        "Varchar",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e68de3a392f6db833dcbf03bf800ece24c6ff70a64406bf93ed1c0c979555178"
+}

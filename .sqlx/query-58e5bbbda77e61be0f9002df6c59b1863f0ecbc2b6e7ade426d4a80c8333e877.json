@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(name ORDER BY name))[1:5], '{}') AS \"examples!\"\n               FROM (\n                   SELECT s.name\n                   FROM vocabularies v\n                   JOIN vocabulary_series s USING (vocabulary_series_id)\n                   GROUP BY s.name\n                   HAVING MIN(v.position) <> 0\n                       OR MAX(v.position) <> COUNT(*) - 1\n                       OR COUNT(DISTINCT v.position) <> COUNT(*)\n               ) x",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "58e5bbbda77e61be0f9002df6c59b1863f0ecbc2b6e7ade426d4a80c8333e877"
+}

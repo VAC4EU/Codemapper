@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM code_meaning_changes\n             WHERE code_id IN (SELECT code_id FROM codes WHERE vocabulary_id = $1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4f357a615913ca1fcaaa5fa7c72098c15ee09ccf1123146f6862d56be61fa71a"
+}

@@ -1,0 +1,13 @@
+description = """
+Version `2024` is from release `2025AA` on the server. `A` is on the server, `R`
+is not.
+
+- Version `2024`: release `2024AA` → `2025AA`
+- `A`: state (disabled, `narrow`) kept
+- `R` removed, from `C0000001` too
+"""
+
+[changes]
+ICD10CM = [
+    "Removed(2024, R)",
+]

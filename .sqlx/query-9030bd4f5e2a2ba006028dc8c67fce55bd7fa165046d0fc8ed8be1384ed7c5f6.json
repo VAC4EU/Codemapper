@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT up.role AS \"role!\" FROM users u\n               JOIN users_projects up ON up.user_id = u.id\n               JOIN projects p ON p.id = up.project_id\n               WHERE u.username = $1 AND p.name = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "role!",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "9030bd4f5e2a2ba006028dc8c67fce55bd7fa165046d0fc8ed8be1384ed7c5f6"
+}

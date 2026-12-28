@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO terms (code_id, term, type, umls_tty, umls_suppress, umls_rank, concept_id)\n               SELECT * FROM UNNEST($1::int4[], $2::text[], $3::term_type[], $4::text[], $5::text[], $6::int4[], $7::int4[])\n               RETURNING term_id as \"id: TermId\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id: TermId",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4Array",
+        "TextArray",
+        {
+          "Custom": {
+            "name": "term_type[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "term_type",
+                  "kind": {
+                    "Enum": [
+                      "abbreviation",
+                      "attribute",
+                      "entry_term",
+                      "expanded",
+                      "hierarchical",
+                      "obsolete",
+                      "other",
+                      "preferred",
+                      "synonym"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "TextArray",
+        "TextArray",
+        "Int4Array",
+        "Int4Array"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "48eda37eeee5d8eb91f9cc660ad71b664a9c2ac6221b7e426173ef95c9c91e1f"
+}

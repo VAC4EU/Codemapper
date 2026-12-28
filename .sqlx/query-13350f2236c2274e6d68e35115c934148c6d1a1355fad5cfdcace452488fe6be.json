@@ -1,0 +1,48 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH by_code AS (\n                   SELECT DISTINCT c.code, vs.name AS series\n                   FROM codes c\n                   JOIN vocabularies_series vs USING (vocabulary_id)\n                   WHERE upper(c.code) LIKE $1\n                     AND c.vocabulary_id = ANY($2::int4[])\n                   ORDER BY c.code, vs.name\n                   LIMIT $3\n               ),\n               by_term AS (\n                   SELECT DISTINCT c.code, vs.name AS series\n                   FROM terms t\n                   JOIN codes c USING (code_id)\n                   JOIN vocabularies_series vs USING (vocabulary_id)\n                   WHERE t.type = 'preferred' AND upper(t.term) LIKE $1\n                     AND c.vocabulary_id = ANY($2::int4[])\n                   ORDER BY c.code, vs.name\n                   LIMIT $3\n               ),\n               matched AS (\n                   SELECT * FROM by_code UNION SELECT * FROM by_term\n               ),\n               latest AS (\n                   SELECT DISTINCT ON (m.code, m.series)\n                          m.code, m.series, COALESCE(pt.term, '') AS term,\n                          MIN(cc.umls_cui) OVER (PARTITION BY m.code, m.series) AS umls_cui\n                   FROM matched m\n                   JOIN vocabularies_series vs ON vs.name = m.series\n                   JOIN codes c USING (vocabulary_id, code)\n                   LEFT JOIN codes_preferred_term pt USING (code_id)\n                   LEFT JOIN codes_concepts cc USING (code_id)\n                   WHERE vs.vocabulary_id = ANY($2::int4[])\n                   ORDER BY m.code, m.series, vs.position\n               )\n               SELECT l.code AS \"code!\", l.series AS \"series!\", l.term AS \"term!\",\n                      l.umls_cui, cpt.term AS \"concept_name?\"\n               FROM latest l\n               LEFT JOIN concepts_preferred_term cpt USING (umls_cui)\n               ORDER BY l.code, l.series\n               LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "series!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "term!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "umls_cui",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "concept_name?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int4Array",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      true
+    ]
+  },
+  "hash": "13350f2236c2274e6d68e35115c934148c6d1a1355fad5cfdcace452488fe6be"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(c.code ORDER BY c.code))[1:5], '{}') AS \"examples!\"\n               FROM relations r\n               JOIN codes c ON c.code_id = r.code1_id\n               WHERE r.vocabulary_id = $1 AND r.code1_id = r.code2_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "e923b19100482257126d10f136de8856c1569ee8a9670bba83362066a23d41ad"
+}

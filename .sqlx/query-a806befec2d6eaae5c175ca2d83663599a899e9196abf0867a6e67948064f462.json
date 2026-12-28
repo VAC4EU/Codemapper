@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO relations (vocabulary_id, code1_id, code2_id, type)\n           SELECT $1, *\n           FROM UNNEST($2::int4[], $3::int4[], $4::relation_type[])",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int4Array",
+        "Int4Array",
+        {
+          "Custom": {
+            "name": "relation_type[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "relation_type",
+                  "kind": {
+                    "Enum": [
+                      "PC"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a806befec2d6eaae5c175ca2d83663599a899e9196abf0867a6e67948064f462"
+}

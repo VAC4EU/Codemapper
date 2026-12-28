@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cd.shortkey FROM review_topic t INNER JOIN case_definitions cd ON cd.id = t.case_definition_id WHERE t.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "shortkey",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "09c492b709e6a8689ae9912852cb086bc1db56755be75c8d0f05c5b8954f5b04"
+}

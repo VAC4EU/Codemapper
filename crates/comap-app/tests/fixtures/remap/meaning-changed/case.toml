@@ -1,0 +1,14 @@
+description = """
+The server has the new version `2025`, where `D` has a different meaning than in
+`2024`.
+
+- Version `2025` added
+- `D` in `2025` with the new meaning 1, the term "Delta, revised", and the
+  default state (enabled, as it is in `C0000001`); `2024` keeps its state
+  (disabled, `narrow`)
+"""
+
+[changes]
+ICD10CM = [
+    "MeaningChanged(2025, D)",
+]

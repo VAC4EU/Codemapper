@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO case_definition_revisions (case_definition_id, user_id, mapping, summary)\n               SELECT cd.id, u.id, $1::TEXT::jsonb, $2\n               FROM case_definitions cd, users u\n               WHERE u.username = $3 AND cd.shortkey = $4\n               RETURNING version, timestamp::TEXT AS \"timestamp!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "timestamp!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "8503949b7276c1d7f9a7831046007e36b7aef09df82cae82766eff4bbecb1f46"
+}

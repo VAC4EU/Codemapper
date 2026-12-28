@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO vocabularies (vocabulary_series_id, version, origin, position)\n               VALUES (\n                   (SELECT vocabulary_series_id FROM vocabulary_series WHERE name = $1),\n                   $2, $3,\n                   (SELECT COUNT(*) FROM vocabularies_series WHERE name = $1)::int4\n               )\n               RETURNING vocabulary_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "vocabulary_id",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "8a3198b28b9a6ddf11e98078a95a9f2d8fe572fb71f22c813ded67ae97868452"
+}

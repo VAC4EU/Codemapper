@@ -1,0 +1,137 @@
+<div class="center-content spaced">
+
+  <mat-accordion>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Descendant codes</mat-panel-title>
+        <mat-panel-description>Inclusion of descendant codes in downloaded code lists</mat-panel-description>
+      </mat-expansion-panel-header>
+      <section>
+        <p>When enabled, the downloaded code list includes not only the mapped codes but also all their more specific (descendant) codes in the coding system hierarchy. When disabled, only the mapped codes themselves are included.</p>
+        <mat-checkbox [checked]="state.mapping.meta.includeDescendants" (click)="toggleIncludeDescendants()">
+          Include descendant codes
+        </mat-checkbox>
+        <p>The mapping needs to be saved after change to take effect.</p>
+      </section>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel (opened)="loadVocabularyUpdates()">
+      <mat-expansion-panel-header>
+        <mat-panel-title>Remap</mat-panel-title>
+        <mat-panel-description>Remap the mapping to the current vocabulary versions</mat-panel-description>
+      </mat-expansion-panel-header>
+      <section>
+        <p>
+          A mapping covers the versions of its vocabularies that the server provides, and records for each code the versions it holds in. When the server has added or dropped versions, or updated one, use Remap to re-derive the codes of all concepts in the server's versions. Custom codes, tags and disabled codes are carried over.
+        </p>
+        <h4>Vocabulary updates</h4>
+        @if (vocabularyUpdates == null) {
+          <p>Loading...</p>
+        } @else if (vocabularyUpdates.length == 0) {
+          <p>All vocabularies are up to date.</p>
+        } @else {
+          <ul>
+            @for (update of vocabularyUpdates; track $index) {
+              <li><span class="version">{{formatVocabularyUpdate(update)}}</span></li>
+            }
+          </ul>
+        }
+        <button
+          [disabled]="!userCanEdit || !vocabularyUpdates?.length || state.stacks.hasUndo()"
+          (click)="remap()" mat-raised-button color="primary">
+          Remap
+        </button>
+        <p>The mapping must be saved before and after this operation.</p>
+      </section>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Metadata</mat-panel-title>
+        <mat-panel-description>Descriptive information about the mapping</mat-panel-description>
+      </mat-expansion-panel-header>
+      <table>
+        <tr>
+          <td>Abbreviation:</td>
+          <td>{{info.mappingName}}</td>
+        </tr>
+        <tr>
+          <td>Type:</td>
+          <td>{{info.meta.type}}</td>
+        </tr>
+        <tr>
+          <td>System:</td>
+          <td>{{info.meta.system}}</td>
+        </tr>
+        <tr>
+          <td>Definition:</td>
+          <td>{{info.meta.definition}}</td>
+        </tr>
+        <tr>
+          <td>Projects:</td>
+          <td>{{info.meta.projects.join(', ')}}</td>
+        </tr>
+      </table>
+      <button mat-raised-button (click)="editMappingMeta()">Edit</button>
+
+      <!--
+      <h4>Allowed tags</h4>
+      <p *ngIf="mapping.meta.allowedTags.length == 0">None.</p>
+      <ul class="tags-list">
+        <li *ngFor="let tag of mapping.meta.allowedTags"><mapping-tag [tag]="tag"></mapping-tag></li>
+      </ul>
+      <h4>Ignored term types</h4>
+      <p *ngIf="mapping.meta.ignoreTermTypes.length == 0">None.</p>
+      <ul class="termTypeList">
+        <li *ngFor="let tty of mapping.meta.ignoreTermTypes">{{tty}}</li>
+      </ul>
+      <h4>Ignored semantic types</h4>
+      <p *ngIf="mapping.meta.ignoreSemanticTypes.length == 0">None.</p>
+      <ul>
+        <li *ngFor="let sty of mapping.meta.ignoreSemanticTypes">{{sty}}</li>
+      </ul>
+      -->
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Event definition form</mat-panel-title>
+        <mat-panel-description>Textual description of the event</mat-panel-description>
+      </mat-expansion-panel-header>
+      <app-crepe #description [hidden]="!info.description" [markdown]="info.description" [readonly]="true"></app-crepe>
+      @if (info.description) {
+        <button mat-raised-button (click)="editDescription()">Edit</button>
+        <button mat-raised-button (click)="copyDescription()">Copy (Markdown)</button>
+      } @else {
+        <button mat-raised-button [matMenuTriggerFor]="edfTemplatesMenu">Create</button>
+        <mat-menu #edfTemplatesMenu="matMenu">
+          <button mat-menu-item disabled>Start from template</button>
+          @for (template of edfTemplates; track template.name) {
+            <button mat-menu-item (click)="createDescription(template.content)">{{template.name}}</button>
+          }
+        </mat-menu>
+      }
+    </mat-expansion-panel>
+
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Versions</mat-panel-title>
+        <mat-panel-description>
+          All versions of the mapping
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <span>Use the button on the right to export the codelist at that version.</span>
+      @if (!info || revisions.length == 0) {
+        <span>(The mapping must be saved first.)</span>
+      }
+      @if (info && info.mappingShortkey && state.mapping) {
+        <history [projectName]="projectName" [meta]="info.meta"
+          [info]="info" [state]="state" [revisions]="revisions" [latestVersion]="latest?.version ?? null"
+          [projectRole]="projectRole" [userCanDownload]="userCanDownload">
+        </history>
+      }
+    </mat-expansion-panel>
+
+  </mat-accordion>
+</div>

@@ -1,0 +1,10 @@
+description = """
+The server has the new version `2025`, in which `A` is obsolete and `B` is in
+`C0000001` only through an obsolete synonym.
+
+- Version `2025` added
+- `A` in `2025` with the state of `2024` (enabled), obsolete with an obsolete
+  term type, in `C0000001` with an obsolete term type
+- `B` in `2025` with the state of `2024` (enabled, narrow), active, retired in
+  `C0000001` with a synonym other than its term
+"""

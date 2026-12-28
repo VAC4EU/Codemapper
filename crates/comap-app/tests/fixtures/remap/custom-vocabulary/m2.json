@@ -1,0 +1,16 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [
+      "narrow",
+      "broad"
+    ],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {},
+  "codes": {},
+  "concepts": {},
+  "unassigned": {}
+}

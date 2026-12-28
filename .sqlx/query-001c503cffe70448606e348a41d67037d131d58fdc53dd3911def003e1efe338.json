@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH umls_codes AS (\n                   SELECT DISTINCT c.code_id, c.code\n                   FROM codes c\n                   JOIN terms t USING (code_id)\n                   WHERE c.vocabulary_id = $1 AND t.umls_tty IS NOT NULL\n               ),\n               term_concepts AS (\n                   SELECT DISTINCT t.code_id, t.concept_id\n                   FROM terms t\n                   JOIN umls_codes USING (code_id)\n               ),\n               linked AS (\n                   SELECT cc.code_id, cc.concept_id\n                   FROM code_concepts cc\n                   JOIN umls_codes USING (code_id)\n               ),\n               differing AS (\n                   (SELECT * FROM term_concepts EXCEPT SELECT * FROM linked)\n                   UNION ALL\n                   (SELECT * FROM linked EXCEPT SELECT * FROM term_concepts)\n               )\n               SELECT COUNT(*) AS \"count!\",\n                      COALESCE((array_agg(u.code || ' ' || k.umls_cui ORDER BY u.code))[1:5], '{}') AS \"examples!\"\n               FROM differing d\n               JOIN umls_codes u USING (code_id)\n               JOIN concepts k USING (concept_id)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "001c503cffe70448606e348a41d67037d131d58fdc53dd3911def003e1efe338"
+}

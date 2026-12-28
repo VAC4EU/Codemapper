@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO vocabulary_series (name)\n               VALUES ($1)\n               ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7df186442bbac2d2caf2f3b374d6ce01c0b0975778cd841518de8e089b375070"
+}

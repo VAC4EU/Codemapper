@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.code AS \"code!\",\n                      v.version AS \"version!\",\n                      COALESCE(pt.term, '') AS \"term!\",\n                      pt.term_type AS \"term_type?: TermType\",\n                      st.status AS \"status?\",\n                      cm.meaning AS \"meaning!\",\n                      ARRAY(SELECT DISTINCT cn.umls_cui\n                            FROM code_concepts\n                            JOIN concepts cn USING (concept_id)\n                            WHERE code_id = c.code_id\n                            ORDER BY cn.umls_cui) AS \"cuis!\"\n               FROM codes c\n               JOIN vocabularies v USING (vocabulary_id)\n               JOIN codes_meaning cm USING (code_id)\n               LEFT JOIN codes_preferred_term pt USING (code_id)\n               LEFT JOIN codes_status st USING (code_id)\n               WHERE c.code = ANY($1)\n                 AND c.vocabulary_id = ANY($2::int4[])\n               ORDER BY c.code, v.position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "version!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "term!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "term_type?: TermType",
+        "type_info": {
+          "Custom": {
+            "name": "term_type",
+            "kind": {
+              "Enum": [
+                "abbreviation",
+                "attribute",
+                "entry_term",
+                "expanded",
+                "hierarchical",
+                "obsolete",
+                "other",
+                "preferred",
+                "synonym"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "status?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "meaning!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "cuis!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Int4Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      true,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "c0d449e213af6124f95148e710816ae55f3372f997a7b638816516c8a7b0fc2b"
+}

@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH best AS (\n                   SELECT t.code_id, t.concept_id,\n                          rank() OVER (\n                              PARTITION BY t.code_id\n                              ORDER BY t.umls_suppress = 'O', t.umls_suppress = 'Y', t.umls_rank DESC\n                          ) AS r\n                   FROM terms t\n                   WHERE t.code_id = ANY($1) AND t.umls_tty IS NOT NULL\n               ),\n               candidates AS (\n                   SELECT code_id, MIN(concept_id) AS concept_id, COUNT(DISTINCT concept_id) AS n\n                   FROM best\n                   WHERE r = 1\n                   GROUP BY code_id\n                   UNION ALL\n                   SELECT cc.code_id, MIN(cc.concept_id), COUNT(*)\n                   FROM code_concepts cc\n                   WHERE cc.code_id = ANY($1)\n                     AND NOT EXISTS (\n                         SELECT 1 FROM terms t\n                         WHERE t.code_id = cc.code_id AND t.umls_tty IS NOT NULL\n                     )\n                   GROUP BY cc.code_id\n               )\n               SELECT p.code_id AS \"code_id!: CodeId\",\n                      p.concept_id AS \"concept_id!: ConceptId\",\n                      cn.umls_cui AS \"cui!\",\n                      p.n AS \"n!\"\n               FROM candidates p\n               JOIN concepts cn USING (concept_id)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code_id!: CodeId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "concept_id!: ConceptId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "cui!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "n!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4Array"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      false,
+      null
+    ]
+  },
+  "hash": "518e7165c7439eba8c8b78568a7da5786afbe7df0f1d2b20ce9e5e94556b882d"
+}

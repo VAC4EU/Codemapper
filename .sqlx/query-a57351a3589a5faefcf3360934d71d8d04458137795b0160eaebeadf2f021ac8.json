@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH ins AS (\n               INSERT INTO concepts (umls_cui, umls_semantic_types)\n               SELECT umls_cui, string_to_array(umls_semantic_types, '-')\n               FROM UNNEST($1::TEXT[], $2::TEXT[]) AS t(umls_cui, umls_semantic_types)\n               ON CONFLICT (umls_cui) DO NOTHING\n               RETURNING umls_cui, concept_id\n           )\n           SELECT umls_cui as \"umls_cui!\", concept_id as \"concept_id!\" FROM ins\n           UNION ALL\n           SELECT c.umls_cui as \"umls_cui!\", c.concept_id as \"concept_id!\" FROM concepts c\n           WHERE c.umls_cui = ANY($1::text[])\n           AND NOT EXISTS (SELECT 1 FROM ins WHERE ins.umls_cui = c.umls_cui)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "umls_cui!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "concept_id!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "a57351a3589a5faefcf3360934d71d8d04458137795b0160eaebeadf2f021ac8"
+}

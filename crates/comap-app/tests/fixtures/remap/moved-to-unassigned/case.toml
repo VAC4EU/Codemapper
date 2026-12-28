@@ -1,0 +1,12 @@
+description = """
+The server has the new version `2025`, where `A` is in no concept of the
+mapping.
+
+- Version `2025` added
+- `A` in `2025` too, with the state of `2024` (enabled), unassigned
+"""
+
+[changes]
+ICD10CM = [
+    "Moved(2025, A)",
+]

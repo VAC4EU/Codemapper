@@ -1,0 +1,30 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {
+    "ICD10CM": {
+      "description": null,
+      "custom": false,
+      "versions": [
+        {
+          "version": "2024",
+          "origin": "umls",
+          "release": "2024AA"
+        }
+      ]
+    }
+  },
+  "codes": {},
+  "concepts": {
+    "C0000001": {
+      "name": "Concept one",
+      "codes": {}
+    }
+  },
+  "unassigned": {}
+}

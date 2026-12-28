@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO code_concepts (code_id, concept_id, target_code_id, relation, import_step)\n               SELECT * FROM UNNEST(\n                   $1::int4[],\n                   $2::int4[],\n                   $3::int4[],\n                   $4::semantic_relation[],\n                   $5::text[]\n               )\n               ON CONFLICT DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4Array",
+        "Int4Array",
+        "Int4Array",
+        {
+          "Custom": {
+            "name": "semantic_relation[]",
+            "kind": {
+              "Array": {
+                "Custom": {
+                  "name": "semantic_relation",
+                  "kind": {
+                    "Enum": [
+                      "exact",
+                      "broader",
+                      "narrower",
+                      "related",
+                      "disjoint"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ed015ec03d44a8f488c0d9ebca25226ebb8b3d84219ba134ee67cb71ca5df725"
+}

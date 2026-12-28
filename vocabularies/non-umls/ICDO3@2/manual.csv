@@ -1,0 +1,196 @@
+code,term,parent,code_references,obs,target_vocabulary,target_code,step,confidence,meta,action
+8005/0,"Clear cell tumor, NOS",,,,,,,,,ignore
+8023/3,Nuclear protein in testis (NUT) associated carcinoma,,,,,,,,,ignore
+8032/3,"Spindle cell carcinoma, NOS",,,,ICD10AM@2000,M8032/3,,,,
+8040/1,"Tumorlet, NOS",,,,ICD10AM@2000,M8040/1,,,,
+8052/0,"Squamous cell papilloma, NOS",,,,ICD10AM@2000,M8052/0,,,,
+8072/3,"Squamous cell carcinoma, large cell, nonkeratinizing, NOS",,,,ICD10AM@2000,M8072/3,,,,
+8075/3,"Squamous cell carcinoma, adenoid",,,,ICD10AM@2000,M8075/3,,,,
+8085/3,"Squamous cell carcinoma, HPV-positive",,,,,,,,,ignore
+8086/3,"Squamous cell carcinoma, HPV-negative",,,,,,,,,ignore
+8092/3,"Infiltrating basal cell carcinoma, NOS",,C44,,ICD10AM@2000,M8092/3,,,,
+8110/0,"Pilomatricoma, NOS",,C44,,ICD10AM@2000,M8110/0,,,,
+8110/3,Pilomatrical carcinoma,,C44,,ICD10AM@2000,M8110/3,,,,
+8120/0,"Urothelial papilloma, NOS",,,,ICD10AM@2000,M8120/0,,,,
+8121/1,"Sinonasal papilloma, inverted",,"C30.0,C31",,ICD10AM@2000,M8121/1,,,,
+8122/3,"Urothelial carcinoma, sarcomatoid ",,,,ICD10AM@2000,M8122/3,,,,
+8131/3,"Urothelial carcinoma, micropapillary",,C67,,ICD10@2019,C67,,,,
+8144/0,"Adenoma, intestinal type",,,,,,,,,ignore
+8148/2,"Glandular intraepithelial neoplasia, high grade",,,,,,,,,ignore
+8150/0,Pancreatic neuroendocrine microadenoma,,C25.4,,ICD10AM@2000,M8150/0,,,,
+8154/3,Mixed neuroendocrine non-neuroendocrine neoplasm (MiNEN),,,,ICD10AM@2000,M8154/3,,,,
+8155/3,"Vipoma, NOS",,,,ICD10AM@2000,M8155/3,,,,
+8156/3,"Somatostatinoma, NOS",,,,,,,,,ignore
+8158/3,ACTH-producing tumor,,,,,,,,,ignore
+8163/0,"Pancreatobiliary neoplasm, non-invasive",,,,,,,,,ignore
+8163/2,"Papillary neoplasm, pancreatobiliary type, with high grade intraepithelial neoplasia",,C24.1,,ICD10@2019,C24.1,,,,
+8163/3,Pancreatobiliary type carcinoma,,C24.1,,ICD10@2019,C24.1,,,,
+8201/3,"Cribriform carcinoma, NOS",,,,ICD10AM@2000,M8201/3,,,,
+8213/0,"Serrated adenoma, NOS",,C18,,ICD10@2019,C18,,,,
+8240/3,"Neuroendocrine tumor, NOS",,,,ICD10AM@2000,M8240/3,,,,
+8246/3,"Neuroendocrine carcinoma, NOS",,,,ICD10AM@2000,M8246/3,,,,
+8249/3,"Neuroendocrine tumor, grade 2",,,,,,,,,ignore
+8250/2,"Adenocarcinoma in situ of the lung, non-mucinous",,C34,,ICD10@2019,C34,,,,
+8250/3,Lepidic adenocarcinoma,,C34,,ICD10AM@2000,M8250/3,,,,
+8253/2,"Adenocarcinoma in situ of the lung, mucinous",,C34,,ICD10@2019,C34,,,,
+8253/3,"Adenocarcinoma of the lung, mucinous",,C34,,ICD10@2019,C34,,,,
+8254/3,"Adenocarcinoma of the lung, mixed mucinous and non-mucinous",,C34,,ICD10@2019,C34,,,,
+8256/3,"Minimally invasive adenocarcinoma, non-mucinous",,C34,,ICD10@2019,C34,,,,
+8257/3,"Minimally invasive adenocarcinoma, mucinous",,C34,,ICD10@2019,C34,,,,
+8265/3,"Micropapillary carcinoma, NOS",,"C18,C19.9,C20.9,C34",,ICD10@2019,C18,,,,
+8271/0,Lactotroph adenoma,,C75.1,,ORPHANET@2025_07,2965,,,,
+8272/0,"Pituitary adenoma, NOS",,C75.1,,ICD10@2019,C75.1,,,,
+8272/3,"Pituitary carcinoma, NOS",,C75.1,,ICD10@2019,C75.1,,,,
+8273/3,Pituitary blastoma,,C75.1,,HPO@2025_05_06,HP:0034921,,,,
+8311/3,Hereditary leiomyomatosis and renal cell carcinoma (HRCC)-associated renal cell carcinoma,,C64.9,,ICD10CM@2026,C64.9,,,,
+8312/3,"Renal cell carcinoma, NOS",,C64.9,,ICD10AM@2000,M8312/3,,,,
+8316/1,Multilocular cystic renal neoplasm of low malignant potential ,,,,,,,,,ignore
+8317/3,"Renal cell carcinoma, chromophobe type",,C64.9,,ICD10CM@2026,C64.9,,,,
+8330/0,"Follicular adenoma, NOS",,C73.9,,ICD10AM@2000,M8330/0,,,,
+8333/0,"Microfollicular adenoma, NOS",,C73.9,,ICD10AM@2000,M8333/0,,,,
+8339/3,"Follicular carcinoma, encapsulated, angioinvasive",,C73.9,,,,,,,ignore
+8342/3,"Papillary carcinoma, oncocytic variant",,C73.9,,,,,,,ignore
+8343/3,"Papillary carcinoma, encapsulated of thyroid",,C73.9,,,,,,,ignore
+8349/1,Non-invasive follicular thyroid neoplasm with papillary-like nuclear features (NIFTP),,C73.9,,,,,,,ignore
+8380/3,"Endometrioid adenocarcinoma, NOS",,,,ICD10AM@2000,M8380/3,,,,
+8390/3,"Adnexal adenocarcinoma, NOS",,C44,,ICD10AM@2000,M8390/3,,,,
+8409/0,"Poroma, NOS",,C44,,ICD10@2019,C44,,,,
+8409/3,"Porocarcinoma, NOS",,C44,,ICD10@2019,C44,,,,
+8441/3,"Serous carcinoma, NOS",,,,ICD10AM@2000,M8441/3,,,,
+8442/1,"Serous borderline tumor, NOS",,C56.9,,ICD10AM@2000,M8442/1,,,,
+8452/1,Solid pseudopapillary tumor of ovary,,C56.9,,ICD10AM@2000,M8452/1,,,,
+8452/3,Solid pseudopapillary neoplasm of the pancreas,,C25,,ORPHANET@2025_07,424065,,,,
+8453/0,Intraductal Papillary mucinous adenoma,,C25,,ICD10@2019,C25,,,,
+8453/2,Intraductal Papillary mucinous neoplasm with high grade dysplasia,,C25,,ICD10@2019,C25,,,,
+8453/3,Intraductal Papillary mucinous neoplasm with an associated invasive carcinoma,,C25,,ICD10@2019,C25,,,,
+8470/2,Mucinous cystic neoplasm with high grade dysplasia,,C25,,ICD10@2019,C25,,,,
+8482/3,"Mucinous carcinoma, gastric type",,,,,,,,,ignore
+8500/3,"Infiltrating duct carcinoma, NOS",,C50,,ICD10AM@2000,M8500/3,,,,
+8502/3,Secretory carcinoma,,,,ICD10AM@2000,M8502/3,,,,
+8519/2,"Lobular carcinoma in situ, pleomorphic",,C50,,ICD10@2019,C50,,,,
+8520/2,"Lobular carcinoma in situ, NOS",,C50,,ICD10AM@2000,M8520/2,,,,
+8525/3,Polymorphous adenocarcinoma,,,,,,,,,ignore
+8542/3,"Paget disease, extramammary",,,,ICD10AM@2000,M8542/3,,,,
+8563/0,Lymphadenoma,,,,,,,,,ignore
+8575/3,"Metaplastic carcinoma, NOS",,,,,,,,,ignore
+8580/0,Microscopic thymoma,,C37.9,,ICD10AM@2000,M8580/0,,,,
+8586/3,"Thymic carcinoma, NOS",,C37.9,,,,,,,ignore
+8589/3,Intrathyroid thymic carcinoma,,C73.9,,,,,,,ignore
+8590/1,"Sex cord-gonadal stromal tumor, NOS",,,,ICD10AM@2000,M8590/1,,,,
+8594/1,"Mixed germ cell-sex cord-stromal tumor, NOS",,,,,,,,,ignore
+8620/1,Adult granulosa cell tumor of testis,,C62,,ICD10AM@2000,M8620/1,,,,
+8620/3,Adult granulosa cell tumor of ovary,,C56.9,,ICD10AM@2000,M8620/3,,,,
+8622/0,"Granulosa cell tumor of the testis, juvenile",,C62,,ICD10@2019,C62,,,,
+8622/1,"Granulosa cell tumor, juvenile",,C56.9,,ICD10AM@2000,M8622/1,,,,
+8650/0,"Leydig cell tumor of the ovary, NOS",,C56.9,,ICD10AM@2000,M8650/0,,,,
+8650/1,"Leydig cell tumor of the testis, NOS",,C62,,ICD10AM@2000,M8650/1,,,,
+8690/3,Middle ear paraganglioma,,C75.5,,ICD10@2019,C75.5,,,,
+8711/0,"Glomus tumor, NOS",,,,ICD10AM@2000,M8711/0,,,,
+8728/0,Meningeal melanocytosis,,C70.9,,ICD10@2019,C70.9,,,,
+8744/3,Acral melanoma,,C44,,ICD10AM@2000,M8744/3,,,,
+8761/3,Malignant melanoma arising in giant congenital nevus,,C44,,ICD10AM@2000,M8761/3,,,,
+8772/0,"Spindle cell nevus, NOS",,C44,,ICD10AM@2000,M8772/0,,,,
+8811/0,"Fibromyxoma, NOS",,,,ICD10AM@2000,M8811/0,,,,
+8815/0,"Solitary fibrous tumor/Hemangiopericytoma, grade 1",,,,,,,,,ignore
+8815/1,"Solitary fibrous tumor, NOS",,,,,,,,,ignore
+8825/1,"Myofibroblastic tumor, NOS",,,,,,,,,ignore
+8830/0,"Benign fibrous histiocytoma, NOS",,,,ICD10AM@2000,M8830/0,,,,
+8832/3,"Dermatofibrosarcoma protuberans, fibrosarcomatous",,C44,,ICD10AM@2000,M8832/3,,,,
+8841/0,"Angiomyxoma, NOS",,,,,,,,,ignore
+8842/0,"Ossifying fibromyxoid tumor, NOS",,,,,,,,,ignore
+8851/3,"Liposarcoma, well differentiated, NOS",,,,ICD10AM@2000,M8851/3,,,,
+8860/1,"Angiomyolipoma, epithelioid",,,,,,,,,ignore
+8910/3,"Embryonal rhabdomyosarcoma, NOS",,,,ICD10AM@2000,M8910/3,,,,
+8930/3,"Endometrial stromal sarcoma, NOS",,C54.1,,ICD10AM@2000,M8930/3,,,,
+8932/0,"Adenomyoma, NOS",,,,ICD10AM@2000,M8932/0,,,,
+8935/0,"Stromal tumor, benign",,,,,,,,,ignore
+8935/1,"Stromal tumor, NOS",,,,,,,,,ignore
+8963/3,"Rhabdoid tumor, NOS",,,,ICD10AM@2000,M8963/3,,,,
+8970/3,"Hepatoblastoma, NOS",,C22.0,,ICD10AM@2000,M8970/3,,,,
+8975/1,Calcifying nested stromal-epithelial tumor,,C22.0,,ICD10@2019,C22.0,,,,
+8982/0,"Myoepithelioma, NOS",,,,ICD10AM@2000,M8982/0,,,,
+8983/0,"Adenomyoepithelioma, NOS",,C50,,ICD10@2019,C50,,,,
+9014/0,"Serous adenofibroma, NOS",,,,ICD10AM@2000,M9014/0,,,,
+9015/0,"Mucinous adenofibroma, NOS",,,,ICD10AM@2000,M9015/0,,,,
+9044/3,"Clear cell sarcoma, NOS",,,,ICD10AM@2000,M9044/3,,,,
+9052/1,Well differentiated papillary mesothelioma of the pleura,,C38.4,,ICD10@2019,C38.4,,,,
+9055/0,Peritoneal inclusion cysts,,C48,,ICD10@2019,C48,,,,
+9071/3,"Yolk sac tumor, NOS",,,,ICD10AM@2000,M9071/3,,,,
+9086/3,Germ cell tumor with associated hematological malignancy,,,,,,,,,ignore
+9110/1,Wolffian tumor,,,,MSH@2026_2025_08_15,C536741,,,,
+9186/3,"Central osteosarcoma, NOS",,"C40,C41",,ICD10@2019,C40,,,,
+9252/0,"Tenosynovial giant cell tumor, NOS",,C49,,ICD10@2019,C49,,,,
+9302/3,Ghost cell odontogenic carcinoma,,,,,,,,,ignore
+9310/3,"Ameloblastoma, metastasizing",,,,ICD10AM@2000,M9310/3,,,,
+9370/3,"Chordoma, NOS",,,,ICD10AM@2000,M9370/3,,,,
+9382/3,"Oligoastrocytoma, NOS",,C71,,ICD10AM@2000,M9382/3,,,,
+9396/3,"Ependymoma, RELA fusion-positive",,C71,,ICD10@2019,C71,,,,
+9411/3,"Gemistocytic astrocytoma, NOS",,C71,,ICD10AM@2000,M9411/3,,,,
+9445/3,"Glioblastoma, IDH-mutant",,C71,,ICD10@2019,C71,,,,
+9451/3,"Oligodendroglioma, anaplastic, NOS",,C71,,ICD10AM@2000,M9451/3,,,,
+9473/3,"CNS embryonal tumor, NOS",,,,ICD10AM@2000,M9473/3,,,,
+9475/3,"Medullobloastoma, WNT-activated, NOS",,C71.6,,ICD10@2019,C71.6,,,,
+9476/3,"Medulloblastoma, SHH-activated and TP53-mutant",,C71.6,,ICD10@2019,C71.6,,,,
+9477/3,"Medulloblastoma, non-WNT/non-SHH",,C71.6,,ICD10@2019,C71.6,,,,
+9478/3,Embryonal tumor with multilayered rosettes with C19MC alteration,,C71,,ICD10@2019,C71,,,,
+9492/0,"Gangliocytoma, NOS",,,,,,,,,ignore
+9502/3,"Teratoid medulloepithelioma, NOS",,,,ICD10AM@2000,M9502/3,,,,
+9505/1,"Ganglioglioma, NOS",,,,ICD10AM@2000,M9505/1,,,,
+9540/3,"Malignant peripheral nerve sheath tumor, NOS",,,,ICD10AM@2000,M9540/3,,,,
+9563/0,"Nerve sheath tumor, NOS",,,,,,,,,ignore
+9571/0,"Perineurioma, NOS",,,,,,,,,ignore
+9591/1,"Monoclonal B-cell lymphocytosis, NOS",,,,,,,,,ignore
+9591/3,"Malignant lymphoma, non-Hodgkin, NOS",,,,ICD10AM@2000,M9591/3,,,,
+9650/3,"Hodgkin lymphoma, NOS",,,,ICD10AM@2000,M9650/3,,,,
+9652/3,"Hodgkin lymphoma, mixed cellularity, NOS",,,,ICD10AM@2000,M9652/3,,,,
+9653/3,"Hodgkin lymphoma, lymphocyte depletion, NOS",,,,ICD10AM@2000,M9653/3,,,,
+9659/3,"Hodgkin lymphoma, nodular lymphocyte predominant",,,,ICD10AM@2000,M9659/3,,,,
+9663/3,"Hodgkin lymphoma, nodular sclerosis, NOS",,,,ICD10AM@2000,M9663/3,,,,
+9680/3,"Diffuse large B-cell lymphoma, NOS",,,,ICD10AM@2000,M9680/3,,,,
+9684/3,"Malignant lymphoma, large B-cell, diffuse, immunoblastic, NOS",,,,ICD10AM@2000,M9684/3,,,,
+9687/3,"Burkitt lymphoma, NOS",,,,ICD10AM@2000,M9687/3,,,,
+9690/3,"Follicular lymphoma, NOS",,,,ICD10AM@2000,M9690/3,,,,
+9699/3,"Marginal zone B-cell lymphoma, NOS",,,,,,,,,ignore
+9702/1,Indolent T-cell lymphoproliferative disorder of the gastrointestinal tract,,,,,,,,,ignore
+9702/3,"Mature T-cell lymphoma, NOS",,,,ICD10AM@2000,M9702/3,,,,
+9709/3,"Cutaneous T-cell lymphoma, NOS",,C44,,ICD10AM@2000,M9709/3,,,,
+9714/3,"Anaplastic large cell lymphoma, T-cell and Null-cell type",,,,ICD10AM@2000,M9714/3,,,,
+9718/1,Primary cutaneous CD30+T-cell lymphoproliferative disorder,,C44,,ICD10@2019,C44,,,,
+9719/3,"NK/T-cell lymphoma, nasal and nasal type",,,,,,,,,ignore
+9727/3,"Precursor cell lymphoblastic lymphoma, NOS",,,,,,,,,ignore
+9734/3,"Plasmacytoma, extramedullary",,,,ICD10AM@2000,C90.2,,,,
+9738/3,HHV8-positive diffuse large B-cell lymphoma,,,,,,,,,ignore
+9751/1,"Langerhans cell histiocytosis, NOS",,,,,,,,,ignore
+9765/1,"Monoclonal gammopathy of undetermined significance, NOS",,,,ICD10AM@2000,M9765/1,,,,
+9766/3,"Lymphomatoid granulomatosis, grade 3",,,,,,,,,ignore
+9767/1,Angioimmunoblastic lymphadenopathy (AIL),,,,ICD10AM@2000,M9767/1,,,,
+9808/3,"Mixed phenotype acute leukemia, B/myeloid, NOS",,,,,,,,,ignore
+9809/3,"Mixed phenotype acute leukemia, T/myeloid, NOS",,,,,,,,,ignore
+9811/3,"B lymphoblastic leukemia/lymphoma, NOS",,,,,,,,,ignore
+9812/3,B lymphoblastic leukemia/lymphoma with t(9;22)(q34;q11.2); BCR-ABL1,,,,,,,,,ignore
+9813/3,B lymphoblastic leukemia/lymphoma with t(v;11q23); MLL rearranged,,,,,,,,,ignore
+9814/3,B lymphoblastic leukemia/lymphoma with t(12;21)(p13;q22); TEL-AML1(ETV6-RUNX1),,,,,,,,,ignore
+9815/3,B lymphoblastic leukemia/lymphoma with hyperdiploidy,,,,,,,,,ignore
+9816/3,B lymphoblastic leukemia/lymphoma with hypodiploidy(Hypodiploid ALL),,,,,,,,,ignore
+9817/3,B lymphoblastic leukemia/lymphoma with t(5;14)(q31;q32); IL3-IGH,,,,,,,,,ignore
+9818/3,B lymphoblastic leukemia/lymphoma with t(1;19)(q23;p13.3); E2A-PBX1(TCF3-PBX1),,,,,,,,,ignore
+9819/3,"B lymphoblastic leukemia/lymphoma, BCR-ABL1-like",,,,,,,,,ignore
+9823/1,"Monoclonal B-cell lymphocytosis, CLL type",,,,,,,,,ignore
+9832/3,"Prolymphocytic leukemia, NOS",,,,,,,,,ignore
+9835/3,"Precursor cell lymphoblastic leukemia, NOS",,,,,,,,,ignore
+9861/3,"Acute myeloid leukemia, NOS",,,,ICD10AM@2000,M9861/3,,,,
+9863/3,"Chronic myeloid leukemia, NOS",,,,ICD10AM@2000,M9863/3,,,,
+9867/3,"Acute myelomonocytic leukemia, NOS",,,,ICD10AM@2000,M9867/3,,,,
+9869/3,Acute myeloid leukemia with inv(3)(q21;q26.2) or t(3;3)(q21;q26.2); RPN1-EVI1,,,,,,,,,ignore
+9896/3,"Acute myeloid leukemia, t(8;21)(q22;q22)",,,,,,,,,ignore
+9912/3,Acute myleoid leukemia with BCR-ABL1,,,,,,,,,ignore
+9920/3,Therapy-related myeloid neoplasm,,,,,,,,,ignore
+9940/3,"Hairy cell leukemia, NOS",,C42.1,,ICD10AM@2000,M9940/3,,,,
+9945/3,"Chronic myelomonocytic leukemia, NOS",,,,,,,,,ignore
+9946/3,"Juvenile myelomonocytic leukemia, NOS",,,,,,,,,ignore
+9960/3,"Myeloproliferative neoplasm, NOS",,,,,,,,,ignore
+9967/3,Myeloid or lymphoid neoplasm with FGFR1 abnormalities,,,,,,,,,ignore
+9968/3,Myeloid or lymphoid neoplasm with PCM1-JAK2,,,,,,,,,ignore
+9970/1,"Lymphoproliferative disorder, NOS",,,,ICD10AM@2000,M9970/1,,,,
+9971/1,"Post transplant lymphoproliferative disorder, NOS",,,,,,,,,ignore
+9987/3,"Therapy-related myelodysplastic syndrome, NOS",,,,,,,,,ignore

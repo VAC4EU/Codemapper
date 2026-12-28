@@ -1,0 +1,26 @@
+[package]
+name = "comap-cli"
+version.workspace = true
+edition.workspace = true
+description = "The `comap` command: imports and checks coding systems, migrates the databases, and migrates and remaps the mappings."
+
+[[bin]]
+name = "comap"
+path = "src/main.rs"
+
+[dependencies]
+comap-app.workspace = true
+comap-codes.workspace = true
+comap-shared.workspace = true
+
+anyhow.workspace = true
+clap.workspace = true
+csv.workspace = true
+dotenvy.workspace = true
+flate2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+strum.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

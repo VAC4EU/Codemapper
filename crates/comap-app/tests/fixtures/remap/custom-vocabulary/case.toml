@@ -1,0 +1,5 @@
+description = """
+The custom vocabulary `LOCAL` is not on the server and is copied as is.
+
+- m3 = m1
+"""

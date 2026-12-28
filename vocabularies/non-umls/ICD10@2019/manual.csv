@@ -1,0 +1,67 @@
+code,term,target_vocabulary,target_code,relation,action
+U10,Multisystem inflammatory syndrome associated with COVID-19,,,,keep
+Y70.0,Anaesthesiology devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y70.1,Anaesthesiology devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y70.2,"Anaesthesiology devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y70.3,"Anaesthesiology devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y70.8,"Anaesthesiology devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y71.0,Cardiovascular devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y71.1,Cardiovascular devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y71.2,"Cardiovascular devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y71.3,"Cardiovascular devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y71.8,"Cardiovascular devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y72.0,Otorhinolaryngological devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y72.1,Otorhinolaryngological devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y72.2,"Otorhinolaryngological devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y72.3,"Otorhinolaryngological devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y72.8,"Otorhinolaryngological devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y73.0,Gastroenterology and urology devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y73.1,Gastroenterology and urology devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y73.2,"Gastroenterology and urology devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y73.3,"Gastroenterology and urology devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y73.8,"Gastroenterology and urology devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y74.0,General hospital and personal-use devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y74.1,General hospital and personal-use devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y74.2,"General hospital and personal-use devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y74.3,"General hospital and personal-use devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y74.8,"General hospital and personal-use devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y75.0,Neurological devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y75.1,Neurological devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y75.2,"Neurological devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y75.3,"Neurological devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y75.8,"Neurological devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y76.0,Obstetric and gynaecological devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y76.1,Obstetric and gynaecological devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y76.2,"Obstetric and gynaecological devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y76.3,"Obstetric and gynaecological devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y76.8,"Obstetric and gynaecological devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y77.0,Ophthalmic devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y77.1,Ophthalmic devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y77.2,"Ophthalmic devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y77.3,"Ophthalmic devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y77.8,"Ophthalmic devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y78.0,Radiological devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y78.1,Radiological devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y78.2,"Radiological devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y78.3,"Radiological devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y78.8,"Radiological devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y79.0,Orthopaedic devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y79.1,Orthopaedic devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y79.2,"Orthopaedic devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y79.3,"Orthopaedic devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y79.8,"Orthopaedic devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y80.0,Physical medicine devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y80.1,Physical medicine devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y80.2,"Physical medicine devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y80.3,"Physical medicine devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y80.8,"Physical medicine devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y81.0,General- and plastic-surgery devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y81.1,General- and plastic-surgery devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y81.2,"General- and plastic-surgery devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y81.3,"General- and plastic-surgery devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y81.8,"General- and plastic-surgery devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep
+Y82.0,Other and unspecified medical devices associated with adverse incidents: Diagnostic and monitoring devices,,,,keep
+Y82.1,Other and unspecified medical devices associated with adverse incidents: Therapeutic (nonsurgical) and rehabilitative devices,,,,keep
+Y82.2,"Other and unspecified medical devices associated with adverse incidents: Prosthetic and other implants, materials and accessory devices",,,,keep
+Y82.3,"Other and unspecified medical devices associated with adverse incidents: Surgical instruments, materials and devices (including sutures)",,,,keep
+Y82.8,"Other and unspecified medical devices associated with adverse incidents: Miscellaneous devices, not elsewhere classified",,,,keep

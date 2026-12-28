@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.code_id AS \"code_id!: CodeId\", c.code AS \"code!\", v.version AS \"version!\"\n               FROM codes c\n               JOIN vocabularies v USING (vocabulary_id)\n               WHERE c.code = ANY($1)\n                 AND c.vocabulary_id = ANY($2::int4[])",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code_id!: CodeId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "code!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "version!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Int4Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7eabd5f17c5f9df31b4169efbfe0e06c7a80dc6fbc658ae943c6a6877649ff1c"
+}

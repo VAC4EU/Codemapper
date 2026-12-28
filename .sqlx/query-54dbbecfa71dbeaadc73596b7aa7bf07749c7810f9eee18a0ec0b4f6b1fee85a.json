@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT v.version, v.origin AS \"origin: Json<VocabularyOrigin>\",\n                      v.vocabulary_id IN (SELECT vocabulary_id FROM vocabularies_latest) AS \"is_latest!\"\n               FROM vocabularies v\n               JOIN vocabulary_series vs USING (vocabulary_series_id)\n               WHERE vs.name = $1\n               ORDER BY v.position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "origin: Json<VocabularyOrigin>",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_latest!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "54dbbecfa71dbeaadc73596b7aa7bf07749c7810f9eee18a0ec0b4f6b1fee85a"
+}

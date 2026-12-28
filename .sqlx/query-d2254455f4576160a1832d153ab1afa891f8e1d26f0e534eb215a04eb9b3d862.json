@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.code, t.term AS \"term?\"\n               FROM codes c\n               LEFT JOIN terms t\n               ON t.code_id = c.code_id AND t.type = 'preferred'\n               WHERE c.vocabulary_id = $1\n               ORDER BY c.code",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "term?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "d2254455f4576160a1832d153ab1afa891f8e1d26f0e534eb215a04eb9b3d862"
+}

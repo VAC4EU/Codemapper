@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                   umls_cui AS \"umls_cui!\",\n                   COALESCE(term, '') AS \"preferred_name!\"\n               FROM concepts_preferred_term\n               WHERE umls_cui = ANY($1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "umls_cui!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "preferred_name!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "9a1c9d7d4a88306bde2b10678c94464aaa611990d4115d5af3d7b1a626d9db20"
+}

@@ -1,0 +1,7 @@
+description = """
+Same versions `2024` and `2023`. The server records a meaning change of `A` in
+`2024`, so `A` has meaning 1 in `2024` and meaning 0 in `2023`.
+
+- `A`: meaning 0 in `2024` and `2023` → meaning 1 in `2024` and meaning 0 in
+  `2023`, both with the state of m1 (disabled, `narrow`)
+"""

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(code ORDER BY code))[1:5], '{}') AS \"examples!\"\n               FROM codes c\n               WHERE c.vocabulary_id = $1\n                 AND NOT EXISTS (SELECT 1 FROM terms t WHERE t.code_id = c.code_id)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "7f78403391c271cbd9da47a87321eb4ed222bb06eb177381c60000d9bc11de3e"
+}

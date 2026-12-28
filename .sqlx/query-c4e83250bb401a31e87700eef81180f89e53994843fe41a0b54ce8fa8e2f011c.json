@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO codes (vocabulary_id, code)\n               SELECT $1, code\n               FROM UNNEST($2::text[]) AS code\n               RETURNING code, code_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "code_id",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "c4e83250bb401a31e87700eef81180f89e53994843fe41a0b54ce8fa8e2f011c"
+}

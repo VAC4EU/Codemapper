@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT cc2.umls_cui AS \"umls_cui!\"\n               FROM codes_concepts cc1\n               JOIN hierarchies h ON\n                 cc1.code_id = (CASE WHEN $3 THEN h.child_id ELSE h.parent_id END)\n               JOIN codes_concepts cc2 ON\n                 cc2.code_id = (CASE WHEN $3 THEN h.parent_id ELSE h.child_id END)\n               WHERE cc1.umls_cui = ANY($1)\n                 AND cc1.vocabulary_id = ANY($2::int4[])",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "umls_cui!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Int4Array",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "6997cb843508ce0a483281fba94e9253b950b45f1cdd6fcb52ba5405555d7ba7"
+}

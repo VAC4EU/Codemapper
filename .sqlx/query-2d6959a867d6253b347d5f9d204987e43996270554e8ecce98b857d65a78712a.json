@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.code AS \"parent!\", c.code AS \"child!\"\n               FROM hierarchies h\n               JOIN codes p ON p.code_id = h.parent_id\n               JOIN codes c ON c.code_id = h.child_id\n               WHERE p.vocabulary_id = $1\n               ORDER BY p.code, c.code",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "parent!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "child!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "2d6959a867d6253b347d5f9d204987e43996270554e8ecce98b857d65a78712a"
+}

@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM concepts k\n               WHERE NOT EXISTS (SELECT 1 FROM code_concepts cc WHERE cc.concept_id = k.concept_id)\n                 AND NOT EXISTS (SELECT 1 FROM terms t WHERE t.concept_id = k.concept_id)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "f0bbe6230f67e561baa7192aefd58b88956e9af2f77cd5b3e2ec72b03d09ec65"
+}
