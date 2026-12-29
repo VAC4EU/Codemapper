@@ -19,6 +19,7 @@
 import { firstValueFrom } from 'rxjs';
 import { Component, TemplateRef, viewChild } from '@angular/core';
 import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Title } from '@angular/platform-browser';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -32,7 +33,7 @@ import {
   MappingData,
 } from '../mapping-data';
 import { MappingState } from '../mapping-state';
-import { AllTopics, AllTopics0, ReviewData } from '../review';
+import { AllTopics, ReviewData } from '../review';
 import * as ops from '../operations';
 import { ApiService } from '../api.service';
 import { fetchRemap } from '../remap';
@@ -107,7 +108,6 @@ export class MappingViewComponent implements HasPendingChanges {
   codesVocabId: string | null = null;
   codesCodeId: string | null = null;
   conceptsConceptId: string | null = null;
-  private currentFragment: string | null = null;
   saveReviewRequired: boolean = false;
   saveRequired: boolean = false;
   error: string | null = null;
@@ -145,12 +145,16 @@ export class MappingViewComponent implements HasPendingChanges {
     return userCanDownload(this.projectRole);
   }
 
-  private tabIndexToName(index: number): string {
-    return ['mapping', 'concepts', 'codes', 'vocabularies'][index] ?? 'concepts';
-  }
+  readonly tabs = [
+    { name: 'mapping', label: 'Mapping' },
+    { name: 'concepts', label: 'Concepts' },
+    { name: 'codes', label: 'Codes' },
+    { name: 'vocabularies', label: 'Coding systems' },
+  ];
 
   private tabNameToIndex(name: string): number {
-    return ({ mapping: 0, concepts: 1, codes: 2, vocabularies: 3 } as Record<string, number>)[name] ?? 1;
+    let index = this.tabs.findIndex((tab) => tab.name == name);
+    return index == -1 ? 1 : index;
   }
 
   private parseFragment(fragment: string | null): { tab: string; vocab: string | null; codeId: string | null; conceptId: string | null } {
@@ -162,16 +166,8 @@ export class MappingViewComponent implements HasPendingChanges {
     return { tab, vocab: parts[1] ?? null, codeId: parts[2] ?? null, conceptId: null };
   }
 
-  onTabChange(index: number) {
-    const name = this.tabIndexToName(index);
-    if (this.parseFragment(this.currentFragment).tab !== name) {
-      this.router.navigate([], { fragment: name });
-    }
-  }
-
   async ngOnInit() {
     this.route.fragment.subscribe(fragment => {
-      this.currentFragment = fragment;
       const { tab, vocab, codeId, conceptId } = this.parseFragment(fragment);
       this.selectedIndex = this.tabNameToIndex(tab);
       this.codesVocabId = vocab;
@@ -179,6 +175,14 @@ export class MappingViewComponent implements HasPendingChanges {
       this.conceptsConceptId = conceptId;
     });
 
+    try {
+      await this.load();
+    } catch (err) {
+      this.showError('Could not load mapping', err);
+    }
+  }
+
+  private async load() {
     this.vocabularies = await firstValueFrom(this.apiService.vocabularies());
     this.serverInfo = await firstValueFrom(this.apiService.serverInfo());
 
@@ -205,67 +209,59 @@ export class MappingViewComponent implements HasPendingChanges {
         this.snackBar.open('Invalid mapping name', 'Ok');
         return;
       }
-      try {
-        this.info = await firstValueFrom(
-          this.persistency.mappingInfo(this.shortkey),
-        );
-        if (slugifyMappingInfo(this.info) != nameParam) {
-          this.location.go(mappingInfoLink(this.info).join('/'));
-        }
-        this.setTitle();
-        this.info.meta = await firstValueFrom(
-          this.persistency.mappingMeta(this.shortkey),
-        );
-        if (this.info.status == 'IMPORTED') {
-          this.snackBar.open(
-            'This mapping was automatically imported, please review carefully and save it, or report any issues.',
-            'Ok',
-            { duration: undefined },
-          );
-        }
-        this.projectRole = await firstValueFrom(
-          this.persistency.getProjectRole(this.info.projectName),
-        );
-        this.projectRoleLoaded = true;
-        let postOp: null | ops.Operation = null, mapping;
-        let allTopics0 = firstValueFrom(
-          this.apiService.allTopics(this.shortkey),
-        );
-        try {
-          ({ info: this.latest, mapping } = await firstValueFrom(
-            this.persistency.loadLatestRevisionMapping(this.shortkey!),
-          ));
-          this.state = new MappingState(Mapping.fromData(mapping));
-        } catch (err) {
-          console.error('Error while loading latest revision', err);
-          this.snackBar.open('Could not load mapping', 'Ok');
-          return;
-        }
-        let messages: string[] = [];
-        if (this.latest.version == 0) {
-          postOp = new ops.Remap(await fetchRemap(this.apiService, mapping));
-          messages.push(
-            `The mapping was automatically imported from the old version of CodeMapper and remapped. Please review and save.`,
-          );
-        }
-        if (messages.length > 0) {
-          this.snackBar.open(messages.join('\n\n'), 'Ok', {
-            panelClass: 'remap-snackbar',
-          });
-        }
-        this.state!.recache();
-        this.reloadReviews(allTopics0);
-        this.reloadRevisions();
-        if (postOp != null) this.run(postOp);
-      } catch (err) {
-        console.error('Error while loading mapping info', err);
-        this.snackBar.open('Could not load mapping', 'Ok');
+      this.info = await firstValueFrom(
+        this.persistency.mappingInfo(this.shortkey),
+      );
+      if (slugifyMappingInfo(this.info) != nameParam) {
+        this.location.go(mappingInfoLink(this.info).join('/'));
       }
-      return;
+      this.setTitle();
+      this.info.meta = await firstValueFrom(
+        this.persistency.mappingMeta(this.shortkey),
+      );
+      if (this.info.status == 'IMPORTED') {
+        this.snackBar.open(
+          'This mapping was automatically imported, please review carefully and save it, or report any issues.',
+          'Ok',
+          { duration: undefined },
+        );
+      }
+      this.projectRole = await firstValueFrom(
+        this.persistency.getProjectRole(this.info.projectName),
+      );
+      this.projectRoleLoaded = true;
+      let mapping;
+      ({ info: this.latest, mapping } = await firstValueFrom(
+        this.persistency.loadLatestRevisionMapping(this.shortkey),
+      ));
+      this.state = new MappingState(Mapping.fromData(mapping));
+      let postOp: null | ops.Operation = null;
+      if (this.latest.version == 0) {
+        try {
+          postOp = new ops.Remap(await fetchRemap(this.apiService, mapping));
+          this.snackBar.open(
+            'The mapping was automatically imported from the old version of CodeMapper and remapped. Please review and save.',
+            'Ok',
+            { panelClass: 'remap-snackbar' },
+          );
+        } catch (err) {
+          this.showError('Could not remap the mapping imported from the old version of CodeMapper', err);
+        }
+      }
+      this.state.recache();
+      this.reloadReviews().catch((err) => this.showError('Could not load comments', err));
+      this.reloadRevisions().catch((err) => this.showError('Could not load revisions', err));
+      if (postOp != null) this.run(postOp);
     } else {
       this.snackBar.open('There is no mapping', 'Ok');
       this.router.navigate(['/folders']);
     }
+  }
+
+  private showError(what: string, err: unknown) {
+    console.error(what, err);
+    this.error = `${what}: ${errorMessage(err)}`;
+    this.snackBar.open(this.error, 'Ok');
   }
 
   setTitle() {
@@ -330,10 +326,9 @@ export class MappingViewComponent implements HasPendingChanges {
     this.updateTopics();
   }
 
-  async reloadReviews(prefetched?: Promise<AllTopics0>) {
+  async reloadReviews() {
     if (this.state && this.shortkey) {
-      let allTopics0 = await (prefetched ??
-        firstValueFrom(this.apiService.allTopics(this.shortkey)));
+      let allTopics0 = await firstValueFrom(this.apiService.allTopics(this.shortkey));
       let user = await this.auth.user;
       let me = user?.username ?? 'anonymous';
       let cuis = Object.keys(this.state.mapping.concepts);
@@ -514,11 +509,22 @@ export class MappingViewComponent implements HasPendingChanges {
     if (this.saveRequired) {
       res += ` Mapping needs save.`;
     }
-    res += ` ${roleDescription(this.projectRole)}.`;
+    res += ` ${roleDescription(this.projectRole, this.userCanEdit)}.`;
     return res;
   }
 
   shortMeta(): string {
     return mappingNameFromInfo(this.info);
   }
+}
+
+/** The text of a server error, which the server sends as plain text */
+function errorMessage(err: unknown): string {
+  if (err instanceof HttpErrorResponse) {
+    if (err.status == 0) return 'the server is not reachable';
+    let isText = err.headers.get('Content-Type')?.startsWith('text/plain') ?? false;
+    if (isText && typeof err.error == 'string' && err.error != '') return err.error;
+    return `${err.status} ${err.statusText}`;
+  }
+  return err instanceof Error ? err.message : String(err);
 }

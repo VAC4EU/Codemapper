@@ -1,7 +1,7 @@
 #![warn(unreachable_pub)]
 
 use anyhow::Context;
-use std::{path::PathBuf, str::FromStr};
+use std::{io::IsTerminal, str::FromStr};
 
 use sqlx::{
     PgPool,
@@ -12,13 +12,9 @@ use tower_http::{
     request_id::{MakeRequestUuid, PropagateRequestIdLayer, RequestId, SetRequestIdLayer},
     trace::TraceLayer,
 };
-use tracing_appender::{
-    non_blocking::WorkerGuard,
-    rolling::{RollingFileAppender, Rotation},
-};
 use tracing_subscriber::{EnvFilter, layer::SubscriberExt, util::SubscriberInitExt};
 
-const DEFAULT_RUST_LOG: &str = "comap=debug,comap_server=debug,tower_http::trace=debug,info";
+const DEFAULT_RUST_LOG: &str = "comap=debug,tower_http::trace=debug,info";
 
 #[derive(serde::Deserialize)]
 struct Config {
@@ -33,10 +29,6 @@ struct Config {
     max_connections: Option<u32>,
     /// Postgres `statement_timeout`, e.g. `30s`
     statement_timeout: Option<String>,
-    /// Logged to as JSON lines in addition to stdout, rotated daily with the date as suffix
-    log_file: Option<PathBuf>,
-    /// Rotated log files to keep, unlimited if unset
-    log_max_files: Option<usize>,
     #[serde(flatten)]
     server: comap_server::Config,
 }
@@ -60,42 +52,25 @@ async fn connect(url: &str, config: &Config, read_only: bool) -> anyhow::Result<
     Ok(pool_options.connect_with(connect_options).await?)
 }
 
-/// The guard flushes the log file when dropped
-fn init_logging(config: &Config) -> anyhow::Result<Option<WorkerGuard>> {
+fn init_logging() {
     let filter =
         EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(DEFAULT_RUST_LOG));
-    let (file_layer, guard) = match &config.log_file {
-        Some(path) => {
-            let prefix = path
-                .file_name()
-                .and_then(|name| name.to_str())
-                .with_context(|| format!("invalid log_file {}", path.display()))?;
-            let dir = match path.parent() {
-                Some(dir) if !dir.as_os_str().is_empty() => dir,
-                _ => std::path::Path::new("."),
-            };
-            let mut builder = RollingFileAppender::builder()
-                .rotation(Rotation::DAILY)
-                .filename_prefix(prefix)
-                .latest_symlink(format!("{prefix}.latest"));
-            if let Some(max) = config.log_max_files {
-                builder = builder.max_log_files(max);
-            }
-            let appender = builder
-                .build(dir)
-                .with_context(|| format!("open log file {}", path.display()))?;
-            let (writer, guard) = tracing_appender::non_blocking(appender);
-            let layer = tracing_subscriber::fmt::layer().json().with_writer(writer);
-            (Some(layer), Some(guard))
+    // systemd sets JOURNAL_STREAM when stdout/stderr are connected to the journal
+    let journald = match std::env::var_os("JOURNAL_STREAM") {
+        Some(_) => tracing_journald::layer().ok(),
+        None => None,
+    };
+    let fmt = match journald {
+        Some(_) => None,
+        None => {
+            Some(tracing_subscriber::fmt::layer().with_ansi(std::io::stdout().is_terminal()))
         }
-        None => (None, None),
     };
     tracing_subscriber::registry()
         .with(filter)
-        .with(tracing_subscriber::fmt::layer())
-        .with(file_layer)
+        .with(journald)
+        .with(fmt)
         .init();
-    Ok(guard)
 }
 
 fn main() -> anyhow::Result<()> {
@@ -125,7 +100,7 @@ fn main() -> anyhow::Result<()> {
 }
 
 async fn serve(config: Config) -> anyhow::Result<()> {
-    let _log_guard = init_logging(&config)?;
+    init_logging();
 
     let codes_pool =
         comap_codes::CodesPool::new(connect(&config.codes_database_url, &config, true).await?);

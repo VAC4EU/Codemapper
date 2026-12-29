@@ -12,7 +12,7 @@
   }
 </span>
 @if (projectRoleLoaded && !userCanEdit) {
-  <mat-icon class="read-only" [matTooltip]="roleDescription(projectRole)">edit_off</mat-icon>
+  <mat-icon class="read-only" [matTooltip]="roleDescription(projectRole, userCanEdit)">lock_person</mat-icon>
 }
 @if (error) {
   <mat-error>&nbsp;Error: {{error}}</mat-error>
@@ -47,42 +47,51 @@
     }
   </menu-banner>
 
-  @if (initial) {
-    <div class="center-content spaced">
-      <start-mapping (start)="setStart($event)" [vocIds]="serverInfo.defaultVocabularies"
-      [mappingInfo]="info" [serverInfo]="serverInfo"></start-mapping>
-    </div>
-  }
+@if (state != null) {
+  <nav mat-tab-nav-bar [tabPanel]="tabPanel" mat-stretch-tabs="false">
+    @for (tab of tabs; track tab.name; let i = $index) {
+      <a mat-tab-link [routerLink]="[]" [fragment]="tab.name" [active]="selectedIndex == i">
+        {{tab.label}}
+      </a>
+    }
+  </nav>
+}
 
+@if (initial) {
+  <div class="center-content spaced">
+    <start-mapping (start)="setStart($event)" [vocIds]="serverInfo.defaultVocabularies"
+    [mappingInfo]="info" [serverInfo]="serverInfo"></start-mapping>
+  </div>
+}
+
+<mat-tab-nav-panel #tabPanel>
   @if (state) {
-    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" [selectedIndex]="selectedIndex" (selectedIndexChange)="onTabChange($event)">
-      <mat-tab label="Mapping">
+    @switch (selectedIndex) {
+      @case (0) {
         @if (info.meta != null) {
-          <div>
-            <mapping-tab [projectName]="info.projectName" [shortkey]="shortkey" [latest]="latest" [info]="info!"
-              [state]="state" [serverInfo]="serverInfo" [revisions]="revisions"
-              [userCanDownload]="userCanDownload && !!shortkey && !saveRequired && !state.stacks.hasUndo()"
+          <mapping-tab [projectName]="info.projectName" [shortkey]="shortkey" [latest]="latest" [info]="info!"
+            [state]="state" [serverInfo]="serverInfo" [revisions]="revisions"
+            [userCanDownload]="userCanDownload && !!shortkey && !saveRequired && !state.stacks.hasUndo()"
             [userCanEdit]="userCanEdit" [projectRole]="projectRole" (run)="run($event)"></mapping-tab>
-          </div>
         }
-      </mat-tab>
-      <mat-tab label="Concepts">
+      }
+      @case (1) {
         <concepts [state]="state" [serverInfo]="serverInfo" [info]="info"
           [allTopics]="allTopics" [vocabularies]="vocabularies" [userCanEdit]="userCanEdit" (run)="run($event)"
           (reviewRun)="reviewRun($event)" [highlightId]="conceptsConceptId"></concepts>
-      </mat-tab>
-      <mat-tab label="Codes">
+      }
+      @case (2) {
         @if (state.mapping.numVocabularies() > 0) {
           <codes [state]="state" [activeVocabularyId]="codesVocabId" [highlightId]="codesCodeId"
-          [allTopics]="allTopics" [userCanEdit]="userCanEdit" (run)="run($event)" (reviewRun)="reviewRun($event)"></codes>
+            [allTopics]="allTopics" [userCanEdit]="userCanEdit" (run)="run($event)" (reviewRun)="reviewRun($event)"></codes>
         }
-      </mat-tab>
-      <mat-tab label="Coding systems">
-        <vocabularies [userCanEdit]="userCanEdit" [mapping]="state.mapping" (run)="run($event)">
-        </vocabularies>
-      </mat-tab>
-    </mat-tab-group>
+      }
+      @case (3) {
+        <vocabularies [userCanEdit]="userCanEdit" [mapping]="state.mapping" (run)="run($event)"></vocabularies>
+      }
+    }
   }
+</mat-tab-nav-panel>
 
   <ng-template #saveDialog>
     <h2 matDialogTitle>Save mapping</h2>

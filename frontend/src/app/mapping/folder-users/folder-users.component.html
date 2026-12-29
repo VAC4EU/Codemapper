@@ -1,3 +1,4 @@
+<div class="content">
 <div class="toolbox">
   @if (user.admin || role == 'Owner') {
     <mat-card>
@@ -30,7 +31,8 @@
     </mat-card>
   }
 </div>
-<mat-table [dataSource]="userRoles">
+<div class="table-container">
+<table mat-table [dataSource]="userRoles">
   <tr mat-header-row *matHeaderRowDef="['username', 'email', 'role']"></tr>
   <tr mat-row *matRowDef="let user; columns: ['username', 'email', 'role'];"></tr>
   <ng-container matColumnDef="username">
@@ -51,4 +53,6 @@
       {{userRole.role?.toLowerCase() ?? "-"}}
     </td>
   </ng-container>
-</mat-table>
+</table>
+</div>
+</div>

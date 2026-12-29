@@ -8,6 +8,7 @@
 </mat-form-field>
 }
 
+<div class="table-container">
 <table mat-table [dataSource]="dataSource">
   <ng-container matColumnDef="select">
     <th mat-header-cell *matHeaderCellDef>
@@ -50,3 +51,4 @@
   <tr mat-header-row *matHeaderRowDef="columns"></tr>
   <tr mat-row *matRowDef="let row; columns: columns;"></tr>
 </table>
+</div>

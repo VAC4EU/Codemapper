@@ -1,4 +1,5 @@
 
+<div class="table-container">
 <table mat-table [dataSource]="users">
     <tr mat-header-row *matHeaderRowDef="['username', 'email']"></tr>
     <tr mat-row *matRowDef="let user; columns: ['username', 'email'];"></tr>
@@ -15,3 +16,4 @@
         </td>
     </ng-container>
 </table>
+</div>

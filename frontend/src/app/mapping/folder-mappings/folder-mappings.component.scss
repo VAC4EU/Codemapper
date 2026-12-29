@@ -1,13 +1,20 @@
 @use '@angular/material' as mat;
 
 .table-container {
-  width: 100%;
-  height: calc(100vh - 22em);
+  height: calc(100vh - 15em);
   overflow: auto;
 }
 
 table {
-  width: 100%;
+  width: auto;
+}
+
+div.name {
+  max-width: 35em;
+}
+
+div.projects {
+  max-width: 15em;
 }
 
 .row-link:hover {
@@ -29,4 +36,16 @@ table {
 
 button.mat-button {
   height: 40px;
+}
+
+.content {
+  width: fit-content;
+  max-width: calc(100% - 2em);
+  margin: 0 1em;
+}
+
+.toolbox {
+  margin: .75em 0;
+  width: max-content;
+  max-width: 100%;
 }

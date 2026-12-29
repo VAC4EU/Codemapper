@@ -104,6 +104,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { EditDescriptionComponent } from './edit-description/edit-description.component';
 import { ImportWarningsDialogComponent } from './import-warnings-dialog/import-warnings-dialog.component';
+import { SummaryDialogComponent } from './summary-dialog/summary-dialog.component';
 import { CrepeComponent } from "./crepe/crepe.component";
 
 const matSnackbarDefaultConfig: MatSnackBarConfig = {
@@ -162,6 +163,7 @@ const matSnackbarDefaultConfig: MatSnackBarConfig = {
     SelectMappingsDialogComponent,
     EditDescriptionComponent,
     ImportWarningsDialogComponent,
+    SummaryDialogComponent,
   ],
   imports: [
     AppRoutingModule,

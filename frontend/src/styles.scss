@@ -21,6 +21,11 @@ $material-icons-font-path: '~material-icons/iconfont/';
     color: #4c72b0;
 }
 
+html {
+    --table-border-color: rgba(0, 0, 0, .12);
+    --table-header-color: #f8f9fa;
+}
+
 html, body {
     height: 100%;
 }
@@ -50,6 +55,16 @@ body {
     }
 }
 
+.table-container {
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--table-border-color);
+    border-radius: 4px;
+    .mat-mdc-header-row, .mat-mdc-header-cell {
+        background: var(--table-header-color);
+    }
+}
+
 .custom-code-icon {
     transform: scale(0.6);
 }
@@ -74,6 +89,13 @@ body {
     display: block;
     margin-left: auto;
     margin-right: auto;
+    padding: 1em;
+}
+
+.page-content {
+    max-width: 80em;
+    margin-bottom: 2.5em;
+    display: block;
     padding: 1em;
 }
 

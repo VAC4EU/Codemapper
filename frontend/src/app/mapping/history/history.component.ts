@@ -24,6 +24,7 @@ import { ApiService } from '../api.service';
 import { MappingInfo, ProjectRole, RevisionInfo } from '../persistency.service';
 import { MatDialog } from '@angular/material/dialog';
 import { DownloadDialogComponent, IncludeDescendants } from '../download-dialog/download-dialog.component';
+import { SummaryDialogComponent } from '../summary-dialog/summary-dialog.component';
 
 @Component({
     selector: 'history',
@@ -50,6 +51,10 @@ export class HistoryComponent {
 
   firstLine(summary : string) : string {
     return summary.split('\n')[0] ?? ""
+  }
+
+  openSummaryDialog(revision : RevisionInfo) {
+    this.dialog.open(SummaryDialogComponent, { data: { revision } });
   }
 
   openDownloadDialog(version : number) {

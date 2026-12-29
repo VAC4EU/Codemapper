@@ -29,14 +29,16 @@
     <ng-container matColumnDef="concepts">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Concepts</th>
       <td mat-cell *matCellDef="let code">
-        @if (code.unassigned || code.concepts.length == 0) {
-          <span matTooltip="Without concept">—</span>
-        }
-        @for (conceptId of code.concepts; track conceptId) {
-          @if (state.mapping.concepts[conceptId]; as concept) {
-            <mapping-concept [concept]="concept" [tag]="null" [showName]="true" [showNavigate]="conceptsShowNavigate"></mapping-concept>
+        <div class="concepts">
+          @if (code.unassigned || code.concepts.length == 0) {
+            <span matTooltip="Without concept">—</span>
           }
-        }
+          @for (conceptId of code.concepts; track conceptId) {
+            @if (state.mapping.concepts[conceptId]; as concept) {
+              <mapping-concept [concept]="concept" [tag]="null" [showName]="true" [showNavigate]="conceptsShowNavigate"></mapping-concept>
+            }
+          }
+        </div>
       </td>
     </ng-container>
 

@@ -45,16 +45,17 @@ export class FolderViewComponent {
   roleLoaded = false;
   roleDescription = roleDescription;
 
+  /** The server grants admins the rights of an owner in every folder */
+  get effectiveRole(): ProjectRole | null {
+    return this.user?.admin ? ProjectRole.Owner : this.role;
+  }
+
   get userCanEdit() {
-    return userCanEdit(this.role);
+    return userCanEdit(this.effectiveRole);
   }
 
-  numMappings: number = 0;
+  showMembers = false;
   @ViewChild(FolderMappingsComponent) mappings!: FolderMappingsComponent;
-
-  setNumMappings(n: number) {
-    this.numMappings = n;
-  }
 
   constructor(
     private persistency: PersistencyService,
@@ -63,6 +64,7 @@ export class FolderViewComponent {
   ) {}
 
   async ngAfterContentInit() {
+    this.route.fragment.subscribe((fragment) => this.showMembers = fragment == 'members');
     this.user = await this.auth.user;
     this.route.params.subscribe(async (params) => {
       let folderName = params['folder'];

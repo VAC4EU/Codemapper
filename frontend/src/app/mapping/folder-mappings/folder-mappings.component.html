@@ -1,3 +1,4 @@
+<div class="content">
 <div class="toolbox">
 
   <filter-card noun="mappings" textLabel="name or definition" [total]="mappings.length"
@@ -81,7 +82,7 @@
         }
       </th>
       <td mat-cell *matCellDef="let mapping" matTooltip="{{mapping.mappingName}}">
-        {{mapping.meta.definition ?? mapping.mappingName}}
+        <div class="name">{{mapping.meta.definition ?? mapping.mappingName}}</div>
       </td>
     </ng-container>
 
@@ -112,7 +113,7 @@
         }
       </th>
       <td mat-cell *matCellDef="let mapping">
-        <span>{{mapping.meta.projects.join(', ')}}</span>
+        <div class="projects">{{mapping.meta.projects.join(', ')}}</div>
       </td>
     </ng-container>
 
@@ -137,6 +138,7 @@
       </td>
     </ng-container>
   </table>
+</div>
 </div>
 
 <ng-template #batchProcessDialog>

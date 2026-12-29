@@ -686,20 +686,18 @@ mod tests {
     }
 
     #[test]
-    fn custom_vocabularies_normalized_and_dropped() {
+    fn custom_vocabularies_normalized() {
         let code = json!({"id": "L1", "term": "t", "custom": true, "enabled": true});
         let json = json!({
             "meta": v1_meta(),
             "vocabularies": {
-                "ICD10/cm": {"id": "ICD10/cm", "name": "ICD10/cm", "custom": true},
                 "ICD10/CM": {"id": "ICD10/CM", "name": "", "custom": true},
                 "OPCS - 4.10 version ": {"id": "OPCS - 4.10 version ", "name": "", "custom": true},
             },
             "concepts": {"C1": {"id": "C1", "name": "one", "codes": {
-                "ICD10/cm": ["L1"], "OPCS - 4.10 version ": ["L1"], "ICD10/CM": ["L1"],
+                "OPCS - 4.10 version ": ["L1"], "ICD10/CM": ["L1"],
             }}},
             "codes": {
-                "ICD10/cm": {"L1": code},
                 "OPCS - 4.10 version ": {"L1": code},
                 "ICD10/CM": {"L1": code},
             },
@@ -708,13 +706,16 @@ mod tests {
         assert_eq!(
             sorted(&report),
             [
-                "dropped the vocabulary ICD10/CM with 1 codes",
-                "vocabulary ICD10/cm is now ICD10_CM 1",
+                "vocabulary ICD10/CM is now ICD10_CM 1",
                 "vocabulary OPCS - 4.10 version  is now OPCS_4.10_VERSION 1",
             ]
         );
         let voc_ids: Vec<&str> = mapping.vocabularies.keys().map(|v| v.as_str()).collect();
         assert_eq!(voc_ids, ["ICD10_CM", "OPCS_4.10_VERSION"]);
+        assert_eq!(
+            mapping.vocabularies["ICD10_CM"].description.as_deref(),
+            Some("ICD10 and ICD10CM codes together, from UMLS 2015. Old versions of CodeMapper offered it.")
+        );
         assert_eq!(
             mapping.concepts["C1"].codes,
             ConceptLinks(Map::from([
@@ -732,7 +733,7 @@ mod tests {
     }
 
     #[test]
-    fn legacy_vocabulary_dropped() {
+    fn legacy_vocabulary_kept() {
         let json = json!({
             "codingSystems": ["ICD10CM", "ICD10/CM"],
             "cuiAssignment": {"C1": "include"},
@@ -744,9 +745,10 @@ mod tests {
             "meta": {"umlsVersion": "2016AA"},
         });
         let (mapping, report) = migrate_json(Version::Legacy, json).unwrap();
-        assert!(sorted(&report).contains(&"dropped the vocabulary ICD10/CM with 1 codes".into()));
+        assert!(sorted(&report).contains(&"vocabulary ICD10/CM is now ICD10_CM unknown".into()));
         let voc_ids: Vec<&str> = mapping.vocabularies.keys().map(|v| v.as_str()).collect();
-        assert_eq!(voc_ids, ["ICD10CM"]);
+        assert_eq!(voc_ids, ["ICD10CM", "ICD10_CM"]);
+        assert!(mapping.vocabularies["ICD10_CM"].description.is_some());
         mapping.check().unwrap();
     }
 

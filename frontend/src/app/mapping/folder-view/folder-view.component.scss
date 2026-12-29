@@ -1,3 +1,5 @@
+@use '@angular/material' as mat;
+
 ul.comma-separated, ul.bullet-separated {
 	padding-left: 0;
 }
@@ -26,4 +28,11 @@ mat-card {
 .read-only {
   vertical-align: middle;
   margin-left: .3em;
+}
+
+nav[mat-tab-nav-bar] {
+  @include mat.tabs-overrides((
+    active-indicator-height: 3px,
+    inactive-label-text-color: rgba(0, 0, 0, 0.5),
+  ));
 }

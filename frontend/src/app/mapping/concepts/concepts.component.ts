@@ -149,9 +149,9 @@ export class ConceptsComponent implements OnInit, OnChanges {
     this.conceptsFilter.set(EMPTY_FILTER);
   }
 
-  orders(): VocabularyOrders {
-    return vocabularyOrders(this.state().mapping.vocabularies);
-  }
+  orders = computed<VocabularyOrders>(() =>
+    vocabularyOrders(this.state().mapping.vocabularies),
+  );
 
   conceptsFacets = (): Facet[] => {
     let mapping = this.state().mapping;
@@ -211,9 +211,9 @@ export class ConceptsComponent implements OnInit, OnChanges {
       .subscribe((matches) => (this.codeMatches = matches));
   }
 
-  vocIds(): VocabularyId[] {
-    return Object.keys(this.state().mapping.vocabularies);
-  }
+  vocIds = computed<VocabularyId[]>(() =>
+    Object.keys(this.state().mapping.vocabularies),
+  );
 
   private inMapping(match: CodeMatchGroup): boolean {
     let mapping = this.state().mapping;

@@ -1,0 +1,31 @@
+# Install to /etc/systemd/system/, then `systemctl daemon-reload && systemctl enable --now comap-server`
+
+[Unit]
+Description=CodeMapper server
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=exec
+User=comap
+Group=comap
+ExecStart=/usr/local/bin/comap-server /etc/comap/comap-server.toml
+Restart=on-failure
+RestartSec=5s
+Environment=RUST_BACKTRACE=1
+# Without a password, sqlx reads ~/.pgpass, which ProtectHome=yes makes fail with EACCES
+Environment=PGPASSWORD=
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -51,7 +51,7 @@
   </mat-card>
 
   <mat-card appearance="outlined">
-    <mat-card-header>Search concepts</mat-card-header>
+    <mat-card-header>Add concepts</mat-card-header>
     <mat-card-actions class="dense">
       <mat-form-field subscriptSizing="dynamic" matTooltip='Enter a code or term (optionally prefixed with a coding system of the mapping, e.g. ICD9CM:780) to see matching codes of the coding systems of the mapping in a dropdown — select one to add it to the mapping. Use the Search button to find all concepts that mention the query text.'>
         <input #query matInput type="text" placeholder="🔍 By CUI, code or term..." [readonly]="!userCanEdit"
@@ -84,7 +84,7 @@
     <mat-card-actions class="dense" matTooltip="Import codes from CSV file (only without unsaved changes)">
       <button (click)="openDialog(addCodesCsv)" [disabled]="!userCanEdit || state().stacks.hasUndo()"
         mat-stroked-button>
-        Code list
+        Code&nbsp;list
       </button>
       <button (click)="openDialog(indexer)" [disabled]="!userCanEdit" mat-stroked-button
         matTooltip="Search concepts in free text">

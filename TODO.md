@@ -59,6 +59,12 @@ Announce
 ## Post migration
 
 - enable option to exclude disable codes in descendants
+- frontend: two-row header. Top row: logo (home), breadcrumb `Folders ▾ ›
+  folder › mapping` with meta chips and lock, user menu (account, users, news,
+  feedback, logout). Second row: tabs left, page actions (undo, redo, save,
+  download) right, unsaved changes as a dot on save
+- frontend: show counts in the tabs (concepts, codes, coding systems of a
+  mapping; mappings of a folder)
 
 ### ICD10DA problem V*
 

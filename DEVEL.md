@@ -66,3 +66,17 @@ cargo run --release --bin comap -- mappings remap --user codemapper --output rem
 
 Without `--project`, the commands apply to all mappings. With `--dry-run`, they
 only report the changes.
+
+## Deployment
+
+```shell
+make build && sudo make install
+```
+
+Grant the `comap` role access to the databases. Run again after restoring a
+dump:
+
+```shell
+sudo -u postgres psql -v ON_ERROR_STOP=1 -d comap-app -f deploy/comap-app-grants.sql
+sudo -u postgres psql -v ON_ERROR_STOP=1 -d comap-codes -f deploy/comap-codes-grants.sql
+```

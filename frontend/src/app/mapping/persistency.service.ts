@@ -60,9 +60,11 @@ export function roleAtLeast(
   }
 }
 
-export function roleDescription(role: ProjectRole | null): string {
-  if (role == null) return 'You are not a member of this folder';
-  return `You are ${role.toLowerCase()} in this folder`;
+export function roleDescription(role: ProjectRole | null, canEdit: boolean): string {
+  let desc = role == null
+    ? 'You are not a member of this folder'
+    : `You are ${role.toLowerCase()} in this folder`;
+  return canEdit ? desc : `${desc}, so you cannot edit`;
 }
 
 export function userCanEdit(role: ProjectRole | null): boolean {

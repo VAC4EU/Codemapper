@@ -2,13 +2,14 @@
   CodeMapper: Coding systems
 </menu-banner>
 
-<div class="center-content">
+<div class="page-content">
   <p>The coding systems in CodeMapper come from a release of the UMLS, or from another source.</p>
 
   <button mat-raised-button color="primary" (click)="downloadCsv()" [disabled]="!codingSystems.data.length">
     <mat-icon>download</mat-icon>CSV
   </button>
 
+  <div class="table-container">
   <table mat-table [dataSource]="codingSystems" matSort>
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
     <tr mat-row *matRowDef="let codingSystem; columns: displayedColumns;"></tr>
@@ -52,4 +53,5 @@
       </td>
     </ng-container>
   </table>
+  </div>
 </div>

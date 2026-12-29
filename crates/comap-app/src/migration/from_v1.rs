@@ -61,8 +61,14 @@ fn check_non_umls_version(voc: &Vocabulary) -> anyhow::Result<()> {
 /// Vocabulary IDs with their normalized name
 const VOCABULARY_SUBSTITUTIONS: &[(&str, &str)] = &[];
 
+/// Vocabulary IDs with the description of their series
+const VOCABULARY_DESCRIPTIONS: &[(&str, &str)] = &[(
+    "ICD10/CM",
+    "ICD10 and ICD10CM codes together, from UMLS 2015. Old versions of CodeMapper offered it.",
+)];
+
 /// Obsolete vocabulary IDs that the migration drops with their codes
-const OBSOLETE_VOCABULARIES: &[&str] = &["ICD10/CM"];
+const OBSOLETE_VOCABULARIES: &[&str] = &[];
 
 /// The UMLS release of mappings without `umlsVersion`
 const FALLBACK_UMLS_VERSION: &str = "2015AB";
@@ -277,7 +283,12 @@ fn migrate_vocabularies(
             }
         }
         let name = &olds[0].name;
-        let description = if !olds[0].custom || name.is_empty() || *name == olds[0].id {
+        let description = if let Some((_, description)) = VOCABULARY_DESCRIPTIONS
+            .iter()
+            .find(|(id, _)| olds.iter().any(|v| v.id == *id))
+        {
+            Some(description.to_string())
+        } else if !olds[0].custom || name.is_empty() || *name == olds[0].id {
             None
         } else {
             Some(name.clone())

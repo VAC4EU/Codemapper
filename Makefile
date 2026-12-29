@@ -1,3 +1,10 @@
+.PHONY: build
+build: comap-server-release dist-frontend
+
+.PHONY: dist-frontend
+dist-frontend: export-ts
+	$(MAKE) -C frontend dist-codemapper
+
 .PHONY: comap
 comap:
 	cargo build --bin comap
@@ -79,3 +86,19 @@ db-dump: db-dump-app db-dump-codes
 db-dump-app db-dump-codes: db-dump-%:
 	pg_dump comap-$* | gzip > comap-$*.sql.gz
 
+
+FRONTEND_DIST = frontend/dist-codemapper/browser
+FRONTEND_ROOT = /var/www/comap
+
+# On the server: make build && sudo make install
+.PHONY: install
+install:
+	test -x target/release/comap-server
+	test -f $(FRONTEND_DIST)/index.html
+	install -d -m 755 $(FRONTEND_ROOT)
+	rsync -r --delete --chmod=D755,F644 $(FRONTEND_DIST)/ $(FRONTEND_ROOT)/
+	id -u comap >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin comap
+	install -m 755 target/release/comap-server /usr/local/bin/comap-server
+	install -m 644 deploy/comap-server.service /etc/systemd/system/comap-server.service
+	systemctl daemon-reload
+	systemctl try-restart comap-server

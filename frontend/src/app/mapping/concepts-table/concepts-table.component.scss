@@ -21,12 +21,11 @@ th.select {
 }
 
 .table-container {
-  width: 100%;
   overflow: auto;
 }
 
 .table-container:not(.concepts-dialog .table-container) {
-  height: calc(100vh - 19em);
+  height: calc(100vh - 15em);
 }
 
 table {
@@ -54,7 +53,7 @@ td.concept {
     white-space: normal;
   }
 
-  ::ng-deep .conceptId {
+  ::ng-deep .conceptIdTag {
     white-space: nowrap;
   }
 }

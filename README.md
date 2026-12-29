@@ -6,7 +6,7 @@ mapping process.
 
 The CodeMapper web application is available at <https://codemapper.vac4eu.org/>.
 
-## Articles
+## Background
 
 More details about the background, implementation, and effectiveness of the
 approach are documented in our article:

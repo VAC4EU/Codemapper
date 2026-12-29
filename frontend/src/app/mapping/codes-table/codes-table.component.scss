@@ -1,6 +1,5 @@
 .table-container {
-  width: 100%;
-  height: calc(100vh - 21em);
+  height: calc(100vh - 15em);
   overflow: auto;
 }
 
@@ -15,6 +14,10 @@ table {
 ::ng-deep tr.highlighted {
   background-color: #e3f2fd !important;
   transition: none;
+}
+
+div.concepts {
+  max-width: 35em;
 }
 
 td.mat-column-versions {

@@ -19,5 +19,5 @@
 export const environment = {
   isProduction: false,
   apiUrl: 'https://app.vac4eu.org/codemapper-testing/api',
-  peregrineUrl: "https://app.vac4eu.org/peregrine-codemapper/rest"
+  peregrineUrl: 'https://app.vac4eu.org/codemapper-testing/peregrine',
 };

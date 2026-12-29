@@ -10,7 +10,7 @@
     margin-bottom: .3ex;
 }
 
-mat-tab-group {
+nav[mat-tab-nav-bar] {
   @include mat.tabs-overrides((
     active-indicator-height: 3px,
     inactive-label-text-color: rgba(0, 0, 0, 0.5),

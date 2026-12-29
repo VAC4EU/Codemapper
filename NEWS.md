@@ -6,7 +6,7 @@
 
 <section class="center-content">
 
-TESTING
+December 30, 2026
 -------
 
 - new backend: support multiple vocabulary versions, improve support for

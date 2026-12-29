@@ -21,7 +21,7 @@ OUT/summary.csv:
   the old backend cannot list a custom code as a descendant
 """
 
-import argparse, collections, concurrent.futures, csv, http.cookiejar, json, os, sys
+import argparse, collections, re, concurrent.futures, csv, http.cookiejar, json, os, sys
 import urllib.error, urllib.parse, urllib.request
 from collections.abc import Callable
 from typing import Any, NamedTuple
@@ -51,7 +51,13 @@ OLD_VERSIONS: dict[str, tuple[str, str | None]] = {
 }
 
 def series(voc: str) -> str:
-    return OLD_VERSIONS[voc][0] if voc in OLD_VERSIONS else voc
+    return OLD_VERSIONS[voc][0] if voc in OLD_VERSIONS else normalize_vocabulary(voc)
+
+
+def normalize_vocabulary(voc: str) -> str:
+    """normalize_vocabulary in crates/comap-app/src/migration/from_v1.rs"""
+    name = re.sub(r"[^A-Z0-9.]+", "_", re.sub(r"^[^A-Za-z0-9]+", "", voc).upper())
+    return name.rstrip("_")
 
 
 class Code(NamedTuple):
@@ -84,14 +90,21 @@ class Backend:
         self.name = name
         self.base = base
         self.login_path = login_path
-        self.api = base + api + "/persistency"
-        self.csv_url = base + api + csv_path
+        self.api = base + api
+        self.csv_url = base + csv_path
         self.cookies = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cookies))
 
-    def request(self, url: str, form: dict[str, str | list[str]] | None = None) -> str:
-        data = urllib.parse.urlencode(form, doseq=True).encode() if form else None
-        with self.opener.open(urllib.request.Request(url, data=data), timeout=TIMEOUT) as res:
+    def request(self, url: str, form: dict[str, Any] | None = None, as_json: bool = False) -> str:
+        headers = {}
+        if form is None:
+            data = None
+        elif as_json:
+            data = json.dumps(form).encode()
+            headers["Content-Type"] = "application/json"
+        else:
+            data = urllib.parse.urlencode(form, doseq=True).encode()
+        with self.opener.open(urllib.request.Request(url, data=data, headers=headers), timeout=TIMEOUT) as res:
             body: bytes = res.read()
             return body.decode()
 
@@ -118,21 +131,31 @@ class Backend:
         return result
 
     def codelist(self, project: str, shortkey: str) -> str:
-        form: dict[str, str | list[str]] = {
+        if self.name == "old":
+            form: dict[str, Any] = {
+                "project": project,
+                "mappings": shortkey,
+                "content": "codelist",
+                "filename": shortkey,
+                "filterDescendants": "true",
+                "descendantCodingSystems": DEFAULT_DESCENDANTS,
+            }
+            return self.request(self.csv_url, form)
+        form = {
             "project": project,
-            "mappings": shortkey,
+            "mappings": [shortkey],
             "content": "codelist",
             "filename": shortkey,
-            "filterDescendants": "true",
+            "filterDescendants": True,
             "descendantCodingSystems": DEFAULT_DESCENDANTS,
         }
-        return self.request(self.csv_url, form)
+        return self.request(self.csv_url, form, as_json=True)
 
     def revision(self, shortkey: str, version: int) -> str:
         if self.name == "old":
             return self.request(f"{self.api}/mapping/{shortkey}/latest-revision")
         # latest-revision returns the raw revision, which is not migrated
-        return self.request(f"{self.api}/mapping/{shortkey}/revision/{version}")
+        return self.request(f"{self.api}/mappings/{shortkey}/revision/{version}")
 
 
 def download(fetch: Callable[[], str], path: str, force: bool) -> str | None:
@@ -209,7 +232,7 @@ def custom_codes(mapping: Any, old: bool) -> set[Code]:
         Code(series(voc), id)
         for voc, codes in mapping["codes"].items()
         for id, code in codes.items()
-        if (code["custom"] if old else any(m["custom"] for m in code["meanings"]))
+        if (code["custom"] if old else code.get("custom") is not None)
     }
 
 
@@ -319,13 +342,13 @@ def main() -> None:
     parser.add_argument("projects", nargs="*", default=PROJECTS)
     parser.add_argument("--old", default=OLD)
     parser.add_argument("--new", default=NEW)
-    parser.add_argument("--out", default="data/compare")
+    parser.add_argument("--out", default="scripts/compare_backends/")
     parser.add_argument("--force", action="store_true", help="download cached files again")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args()
 
-    old = Backend("old", args.old, "/authentification/login", "", "/code-mapper/code-lists-csv")
-    new = Backend("new", args.new, "/session", "/legacy", "/persistency/code-lists-csv")
+    old = Backend("old", args.old, "/authentification/login", "/persistency", "/code-mapper/code-lists-csv")
+    new = Backend("new", args.new, "/session", "", "/mappings/code-lists-csv")
     try:
         username, password = os.environ["CODEMAPPER_USER"], os.environ["CODEMAPPER_PASSWORD"]
     except KeyError:

@@ -31,6 +31,7 @@ function parseProjectRoles(csv : string) {
 export class UsersViewComponent {
   user : User | null = null;
   newUserRoles : UserRole[] = [];
+  showAdmins = false;
   hidePasswordNew : boolean = true;
   hidePasswordSet : boolean = true;
   users : User[] = [];
