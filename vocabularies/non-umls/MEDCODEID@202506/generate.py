@@ -4,7 +4,7 @@
 # dependencies = ["non-umls", "polars"]
 #
 # [tool.uv.sources]
-# non-umls = { path = "../non_umls", editable = true }
+# non-umls = { path = "../lib", editable = true }
 # ///
 
 """The CPRD Aurum medical dictionary"""

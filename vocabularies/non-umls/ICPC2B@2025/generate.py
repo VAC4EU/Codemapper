@@ -4,7 +4,7 @@
 # dependencies = ["non-umls", "polars", "fastexcel"]
 #
 # [tool.uv.sources]
-# non-umls = { path = "../non_umls", editable = true }
+# non-umls = { path = "../lib", editable = true }
 # ///
 
 """The Norwegian ICPC-2B code register, with its map to ICD-10"""

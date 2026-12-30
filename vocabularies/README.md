@@ -8,7 +8,7 @@ database. Run `comap import` to import the vocabularies.
 - [`changed-meaning.csv`](#changed-meaningcsv): the codes that changed their meaning
 - [`umls/`](#add-a-umls-release): the UMLS releases. The downloads are not in git.
 - [`non-umls/`](non-umls/README.md): one directory for each non-UMLS vocabulary,
-  and the library `non_umls`
+  and the library `non_umls` in `lib/`
 
 A vocabulary has the name `NAME@VERSION`, for example `ICD10CM@2026`. `NAME` is
 the series, and it must agree with `[A-Z][A-Z0-9_.]*`. A series can have more

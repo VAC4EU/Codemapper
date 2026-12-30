@@ -4,7 +4,7 @@
 # dependencies = ["non-umls", "polars"]
 #
 # [tool.uv.sources]
-# non-umls = { path = "../non_umls", editable = true }
+# non-umls = { path = "../lib", editable = true }
 # ///
 
 """The NHS data migration mapping tables. A code without a term in the NHS

@@ -4,7 +4,7 @@
 # dependencies = ["non-umls", "polars", "fastexcel"]
 #
 # [tool.uv.sources]
-# non-umls = { path = "../non_umls", editable = true }
+# non-umls = { path = "../lib", editable = true }
 # ///
 
 """The WHO ICD-10 ClaML release and the WHO map to MedDRA"""

@@ -35,7 +35,7 @@ ICD10DA@20260713/
     └── targets.csv
 ```
 
-The scripts use the library [`non_umls`](non_umls). This library has functions
+The scripts use the library [`non_umls`](lib). This library has functions
 for the steps that all alignments use.
 
 Two files outside the directory describe the vocabulary:
@@ -97,7 +97,7 @@ Two files outside the directory describe the vocabulary:
 # dependencies = ["non-umls", "polars"]
 #
 # [tool.uv.sources]
-# non-umls = { path = "../non_umls", editable = true }
+# non-umls = { path = "../lib", editable = true }
 # ///
 
 def codes() -> pl.DataFrame:
@@ -441,7 +441,7 @@ To add codes later, do these steps:
 To change a decision, edit its row. If you delete the row, the steps give a result
 to the code again.
 
-To change the library, run its tests with `uv run pytest` in `non_umls`.
+To change the library, run its tests with `uv run pytest` in `lib`.
 
 ## Import: `comap import`
 
