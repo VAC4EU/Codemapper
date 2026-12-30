@@ -1,5 +1,37 @@
-//! Invariants of the codes database, checked before an import commits.
-//! See `codes_invariants.md` for the list, including those not checked.
+//! Invariants of the codes database, checked before an import commits. A
+//! violation rolls the import back. `comap vocabularies check` checks the
+//! database. `codes_invariants.md` gives their status in the database.
+//!
+//! | ID | Invariant                                                                                                                                    |
+//! |----|----------------------------------------------------------------------------------------------------------------------------------------------|
+//! | V1 | The positions of a series are 0..n-1 (0 is the latest)                                                                                       |
+//! | V2 | A vocabulary with UMLS origin has only terms with atoms, any other only terms without                                                        |
+//! | V3 | Series names match `[A-Z][A-Z0-9_.]*`                                                                                                        |
+//! | V4 | The series of a vocabulary has a description                                                                                                 |
+//! | C1 | Every code has a term                                                                                                                        |
+//! | C2 | Codes are not empty and trimmed                                                                                                              |
+//! | T1 | A term has all atom columns or none (constraint `umls_atom_whole`, not checked here)                                                         |
+//! | T2 | `umls_suppress` is N, O, E or Y                                                                                                              |
+//! | T3 | Terms are not empty                                                                                                                          |
+//! | K1 | Every concept has a code                                                                                                                     |
+//! | K2 | `umls_cui` matches `C[0-9]{7}`                                                                                                               |
+//! | K3 | Every concept has a name (`concepts_preferred_term`); not checked, because it is slow                                                        |
+//! | L1 | A UMLS code's concepts are exactly the concepts of its terms, obsolete ones included                                                         |
+//! | L2 | A non-UMLS code's concepts are the primary concepts of their targets (`code_concepts.target_code_id`); a UMLS code's concepts have no target |
+//! | P1 | A code has at most one primary concept (by the type `Primary`)                                                                               |
+//! | P2 | The primary concept is among the code's concepts; not checked, follows from L1                                                               |
+//! | M1 | A meaning change marks a code that an older version of the series has                                                                        |
+//! | R1 | Both codes of a relation are in its vocabulary (foreign keys)                                                                                |
+//! | R2 | No code is its own parent                                                                                                                    |
+//! | R3 | The parent–child relation is acyclic, except in [`ACYCLIC_EXEMPT`]                                                                           |
+//!
+//! Obsolete atoms link codes to concepts (L1), because the mappings use these
+//! links. For the same reason, a code with only obsolete terms has the primary
+//! concept of those terms.
+//!
+//! `target_code_id` is `ON DELETE SET NULL`: when a target vocabulary is
+//! replaced, the links of the non-UMLS vocabularies that target it have no
+//! target (L2 fails) until these vocabularies are imported again.
 
 use std::{
     collections::{HashMap, HashSet, VecDeque},
