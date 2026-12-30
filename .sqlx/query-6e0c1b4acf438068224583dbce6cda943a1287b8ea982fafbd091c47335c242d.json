@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT import_step AS step,\n                      relation AS \"relation: SemanticRelation\",\n                      COUNT(DISTINCT code_id) AS \"codes!\"\n               FROM codes_concepts\n               WHERE vocabulary_id = $1\n               GROUP BY import_step, relation\n               ORDER BY import_step, relation",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "step",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "relation: SemanticRelation",
+        "type_info": {
+          "Custom": {
+            "name": "semantic_relation",
+            "kind": {
+              "Enum": [
+                "exact",
+                "broader",
+                "narrower",
+                "related",
+                "disjoint"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "codes!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "6e0c1b4acf438068224583dbce6cda943a1287b8ea982fafbd091c47335c242d"
+}

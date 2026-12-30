@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.code,\n                      k.umls_cui AS cui,\n                      cpt.term AS concept_name,\n                      cc.relation AS \"relation: SemanticRelation\",\n                      tv.name || '@' || tv.version AS target_vocabulary,\n                      t.code AS \"target_code?\",\n                      cc.import_step\n               FROM codes c\n               JOIN code_concepts cc USING (code_id)\n               JOIN concepts k USING (concept_id)\n               JOIN concepts_preferred_term cpt USING (concept_id)\n               LEFT JOIN codes t ON t.code_id = cc.target_code_id\n               LEFT JOIN vocabularies_series tv ON tv.vocabulary_id = t.vocabulary_id\n               WHERE c.vocabulary_id = $1\n               ORDER BY c.code, k.umls_cui",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "cui",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "concept_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "relation: SemanticRelation",
+        "type_info": {
+          "Custom": {
+            "name": "semantic_relation",
+            "kind": {
+              "Enum": [
+                "exact",
+                "broader",
+                "narrower",
+                "related",
+                "disjoint"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "target_vocabulary",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "target_code?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "import_step",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      null,
+      false,
+      true
+    ]
+  },
+  "hash": "35b5296267428831ba5c065df5432564a246ea14f4ee8152913c95b9deda4077"
+}

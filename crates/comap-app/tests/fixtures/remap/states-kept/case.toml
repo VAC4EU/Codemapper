@@ -1,0 +1,9 @@
+description = """
+Same versions `2024` and `2023`. In m1, `A` has different meanings in the two
+versions with different states (`2024`: enabled, `narrow`; `2023`: disabled,
+`broad`). On the server, both versions have the same meaning, and each version
+keeps its state.
+
+- `A`: a meaning in `2024`, enabled, `narrow`, and a meaning in `2023`,
+  disabled, `broad`
+"""

@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.code AS \"code!\", k.umls_cui AS \"cui!\", cc.concept_id AS \"concept_id!: ConceptId\",\n                      cc.target_code_id AS \"target_code_id: CodeId\",\n                      v.origin->>'origin' = 'umls' AS \"umls!\"\n               FROM code_concepts cc\n               JOIN codes c USING (code_id)\n               JOIN vocabularies v USING (vocabulary_id)\n               JOIN concepts k ON k.concept_id = cc.concept_id\n               WHERE c.vocabulary_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "cui!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "concept_id!: ConceptId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "target_code_id: CodeId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "umls!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      null
+    ]
+  },
+  "hash": "af719ed50435e4ca01d9e7f2b04517b305072242ac8d597c82f64c223fd19b88"
+}

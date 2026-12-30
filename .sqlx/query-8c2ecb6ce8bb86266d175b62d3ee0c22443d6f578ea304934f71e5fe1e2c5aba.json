@@ -1,0 +1,123 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                   cc.umls_cui AS \"umls_cui!\",\n                   cc.umls_semantic_types,\n                   vs.name AS \"series!\",\n                   cc.code AS \"code!\",\n                   vs.version AS \"version!\",\n                   COALESCE(t.term, '') AS \"term!\",\n                   t.term_type AS \"term_type?: TermType\",\n                   st.status AS \"status?\",\n                   bt.term AS \"link_term?\",\n                   bt.term_type AS \"link_term_type?: TermType\",\n                   bt.umls_suppress AS \"link_suppress?\",\n                   cm.meaning AS \"meaning!\"\n               FROM codes_concepts cc\n               JOIN vocabularies_series vs USING (vocabulary_id)\n               JOIN codes_meaning cm USING (code_id)\n               LEFT JOIN codes_preferred_term t USING (code_id)\n               LEFT JOIN codes_status st USING (code_id)\n               LEFT JOIN code_concepts_best_term bt USING (code_id, concept_id)\n               WHERE cc.umls_cui = ANY($1)\n                 AND cc.vocabulary_id = ANY($2::int4[])\n               ORDER BY cc.umls_cui, vs.name, cc.code, vs.position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "umls_cui!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "umls_semantic_types",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 2,
+        "name": "series!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "code!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "version!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "term!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "term_type?: TermType",
+        "type_info": {
+          "Custom": {
+            "name": "term_type",
+            "kind": {
+              "Enum": [
+                "abbreviation",
+                "attribute",
+                "entry_term",
+                "expanded",
+                "hierarchical",
+                "obsolete",
+                "other",
+                "preferred",
+                "synonym"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "status?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "link_term?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "link_term_type?: TermType",
+        "type_info": {
+          "Custom": {
+            "name": "term_type",
+            "kind": {
+              "Enum": [
+                "abbreviation",
+                "attribute",
+                "entry_term",
+                "expanded",
+                "hierarchical",
+                "obsolete",
+                "other",
+                "preferred",
+                "synonym"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "link_suppress?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "meaning!",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Int4Array"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "8c2ecb6ce8bb86266d175b62d3ee0c22443d6f578ea304934f71e5fe1e2c5aba"
+}

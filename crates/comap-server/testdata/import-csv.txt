@@ -1,0 +1,52 @@
+  ┌────────────────────────┬───────────────────────┬───────────────────────────────────────────────┐
+  │         Row(s)         │     What it tests     │                Expected result                │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │                        │                       │ Tag multiple:narrow+possible. Concept         │
+  │ ICD10CM E11.9 (twice)  │ Two rows with         │ C0494290 matches the concept column, so no    │
+  │                        │ different tags        │ message. The second row's CUI, C0011860, adds │
+  │                        │                       │  nothing.                                     │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │                        │ The database links    │ One of them is picked arbitrarily. You'll see │
+  │ ICD10CM I10            │ the code to 3         │  "changed concept from C0085580 to …" unless  │
+  │                        │ concepts              │ C0085580 happens to be the one picked.        │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │                        │ Two CUIs (+), both    │ Whichever one is picked, it's in the column,  │
+  │ ICD10CM J45.909        │ linked by the         │ so no message.                                │
+  │                        │ database              │                                               │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ ICD10CM U07.1          │ Concept column        │ "changed concept from C0085580 to C5203670",  │
+  │                        │ doesn't match         │ in the same topic as Bob's review comment.    │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │                        │ Not in the database,  │ The code is added to C0011860, together with  │
+  │ ICD10CM E11.99X        │ concept column        │ that concept's other codes. It's custom in    │
+  │                        │ C0011860              │ 2026.                                         │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ ICD10CM ZZZ.1          │ Not in the database,  │ Listed in the warning "codes without          │
+  │                        │ no concept            │ concept".                                     │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │                        │ Two versions (2019,   │ E11.9 gets two meanings. Its concept is       │
+  │ ICD10 E11, E11.9       │ 1998); E11.9 belongs  │ picked arbitrarily, possibly with a "changed  │
+  │                        │ to a different        │ concept" message.                             │
+  │                        │ concept in each       │                                               │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ ICD10 U07.1            │ Only in version 2019  │ Only in 2019, not custom in 1998.             │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ ICD10 I10 with         │                       │ With the filter applied, only kept if the     │
+  │ event_abbreviation     │ Filter                │ mapping is named TESTIMP.                     │
+  │ TESTIMP                │                       │                                               │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ ICD9CM 401.9           │ Two rounds of review  │ An "Imported review" topic with 2 messages.   │
+  │                        │ comments              │                                               │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ ICD9CM 250.00 with     │                       │ Dropped when the filter applies, imported     │
+  │ event_abbreviation     │ Filter                │ when it's unchecked or the mapping has no     │
+  │ OTHER                  │                       │ type or system.                               │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │                        │ Vocabulary unknown to │                                               │
+  │ MYVOC M1               │  the database,        │ Custom vocabulary. The code is added to       │
+  │                        │ concept column        │ C0085580.                                     │
+  │                        │ C0085580              │                                               │
+  ├────────────────────────┼───────────────────────┼───────────────────────────────────────────────┤
+  │ MYVOC M2               │ No name, tag or       │ Name "(missing name)", listed in the warning. │
+  │                        │ concept               │                                               │
+  └────────────────────────┴───────────────────────┴───────────────────────────────────────────────┘

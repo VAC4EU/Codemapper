@@ -1,0 +1,14 @@
+description = """
+The server has the new version `2025`, and the unassigned code `N` in `2025` and
+`2024`.
+
+- Version `2025` added
+- `A` in `2025` too
+- `N` added in `2025` only, unassigned and disabled (the same version `2024`
+  takes no codes outside the mapping's concepts)
+"""
+
+[changes]
+ICD10CM = [
+    "Added(2025, N)",
+]

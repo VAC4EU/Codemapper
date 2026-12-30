@@ -1,0 +1,4 @@
+description = """
+The server has no `ICD10CM`.
+"""
+error = "the server has no vocabulary ICD10CM anymore"

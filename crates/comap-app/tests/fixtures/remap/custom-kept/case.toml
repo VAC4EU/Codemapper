@@ -1,0 +1,10 @@
+description = """
+The server has the new version `2025`. The custom code `U` is on the server in
+no version.
+
+- Version `2025` added
+- `A` in `2025` too
+- `U` in `2025` too, still custom, with its state (disabled, `narrow`)
+
+(Custom codes are either normalized or carried to the new version.)
+"""

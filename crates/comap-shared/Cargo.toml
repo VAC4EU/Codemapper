@@ -1,0 +1,14 @@
+[package]
+name = "comap-shared"
+version.workspace = true
+edition.workspace = true
+description = "Types shared by the codes database and the mapping format. No database access."
+
+[features]
+openapi = ["dep:utoipa"]
+
+[dependencies]
+serde.workspace = true
+sqlx.workspace = true
+ts-rs.workspace = true
+utoipa = { workspace = true, optional = true }

@@ -1,0 +1,10 @@
+description = """
+Same version `2024`. The server also has `B` in `C0000001`.
+
+- `B` added in `2024` to `C0000001`, disabled
+"""
+
+[changes]
+ICD10CM = [
+    "Added(2024, B)",
+]

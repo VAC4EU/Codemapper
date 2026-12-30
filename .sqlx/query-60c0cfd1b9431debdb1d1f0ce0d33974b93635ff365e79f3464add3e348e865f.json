@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT review_resolve_topic($1::INT4, $2::TEXT, str_to_timestamp($3, '1970-01-01'::TIMESTAMP))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "review_resolve_topic",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "60c0cfd1b9431debdb1d1f0ce0d33974b93635ff365e79f3464add3e348e865f"
+}

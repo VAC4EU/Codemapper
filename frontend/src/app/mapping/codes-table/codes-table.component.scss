@@ -1,0 +1,43 @@
+.table-container {
+  height: calc(100vh - 15em);
+  overflow: auto;
+}
+
+table {
+  width: auto;
+}
+
+::ng-deep tr[mat-row] {
+  transition: background-color 2s ease-out;
+}
+
+::ng-deep tr.highlighted {
+  background-color: #e3f2fd !important;
+  transition: none;
+}
+
+div.concepts {
+  max-width: 35em;
+}
+
+td.mat-column-versions {
+  white-space: nowrap;
+}
+
+td.code {
+  min-width: 20em;
+
+  ::ng-deep mapping-code {
+    display: block;
+    max-width: 40em;
+  }
+
+  ::ng-deep .code {
+    display: inline;
+    white-space: normal;
+  }
+
+  ::ng-deep .code-id {
+    white-space: nowrap;
+  }
+}

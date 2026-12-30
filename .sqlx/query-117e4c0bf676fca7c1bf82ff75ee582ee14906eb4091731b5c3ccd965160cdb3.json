@@ -1,0 +1,107 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cui::TEXT, sab, code, topic_id, topic_heading, created_by, created_at::TEXT, resolved, resolved_user, resolved_timestamp::TEXT, message_id, message_author, message_timestamp::TEXT, message_content, is_read FROM review_all_messages_shortkey($1::TEXT::shortkey, $2::TEXT)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "cui",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "sab",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "topic_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "topic_heading",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_by",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "resolved",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "resolved_user",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "resolved_timestamp",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "message_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "message_author",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "message_timestamp",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "message_content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "is_read",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "117e4c0bf676fca7c1bf82ff75ee582ee14906eb4091731b5c3ccd965160cdb3"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(quote_literal(umls_cui) ORDER BY umls_cui))[1:5], '{}') AS \"examples!\"\n               FROM concepts\n               WHERE umls_cui !~ '^C[0-9]{7}$'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "8d2b5ebcf187f7552cac034661b8e70e74e30611aee83fe9814be099689f7e15"
+}

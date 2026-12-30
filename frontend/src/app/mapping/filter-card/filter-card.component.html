@@ -1,0 +1,50 @@
+<mat-card appearance="outlined">
+  <mat-card-header>
+    Filter {{total() ?? ''}} {{noun()}}
+    @if (isActive()) {
+    ({{filtered()}} filtered)
+    }
+  </mat-card-header>
+  <mat-card-actions class="filters">
+    <mat-form-field class="dense filter-text" subscriptSizing="dynamic"
+      matTooltip="Type a string to search the {{noun()}} displayed in the table by {{textLabel()}}.">
+      <input matInput [ngModel]="filter().text" (ngModelChange)="setText($event)"
+        placeholder="🔍 Search" size="10" class="input-element">
+    </mat-form-field>
+    <button mat-stroked-button [matMenuTriggerFor]="menu" (menuOpened)="openMenu()"
+      matTooltip="Filter the {{noun()}} displayed in the table by their properties." class="input-element">
+      <mat-icon>filter_list</mat-icon>
+      Filter
+      @if (numFacetValues()) {
+      ({{numFacetValues()}})
+      }
+    </button>
+    <mat-menu #menu="matMenu" class="filter-card-menu">
+      <div (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+        @for (facet of menuFacets(); track facet.key) {
+        <div class="facet">
+          <div class="facet-label">{{facet.label}}</div>
+          <mat-chip-listbox multiple [ngModel]="selected(facet.key)"
+            (ngModelChange)="setFacet(facet.key, $event)">
+            @for (option of facet.options; track option.value) {
+            <mat-chip-option [value]="option.value" class="{{option.class ?? ''}}">
+              @if (option.tag != null) {
+              <mapping-tag [tag]="option.tag"></mapping-tag>
+              } @else {
+              {{option.label}}
+              }
+            </mat-chip-option>
+            }
+          </mat-chip-listbox>
+        </div>
+        }
+        <button mat-button (click)="clearFacets()" [disabled]="!numFacetValues()">Clear</button>
+      </div>
+    </mat-menu>
+    <span matTooltip="Clear the filter.">
+      <button mat-icon-button class="clear-button" (click)="clear()" [disabled]="!isActive()">
+        <mat-icon>backspace</mat-icon>
+      </button>
+    </span>
+  </mat-card-actions>
+</mat-card>

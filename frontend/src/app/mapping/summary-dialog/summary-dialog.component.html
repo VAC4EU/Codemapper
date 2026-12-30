@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>Version {{data.revision.version}}</h2>
+<mat-dialog-content>
+  <p class="byline"><span class="author">{{data.revision.author}}</span>, {{data.revision.timestamp | date:'medium'}}</p>
+  <p class="summary">{{data.revision.summary}}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton="filled" color="primary" mat-dialog-close cdkFocusInitial>Close</button>
+</mat-dialog-actions>

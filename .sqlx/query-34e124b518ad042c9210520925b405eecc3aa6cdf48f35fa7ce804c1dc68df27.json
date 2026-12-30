@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(code ORDER BY code))[1:5], '{}') AS \"examples!\"\n               FROM (\n                   SELECT DISTINCT c.code\n                   FROM codes c\n                   JOIN vocabularies v USING (vocabulary_id)\n                   JOIN terms t USING (code_id)\n                   WHERE c.vocabulary_id = $1\n                     AND (t.umls_tty IS NOT NULL) <> (v.origin->>'origin' = 'umls')\n               ) x",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "34e124b518ad042c9210520925b405eecc3aa6cdf48f35fa7ce804c1dc68df27"
+}

@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO case_definition_revisions (case_definition_id, user_id, mapping, summary)\n               SELECT cd.id, u.id, $1::TEXT::jsonb, $2\n               FROM case_definitions cd, users u\n               WHERE u.username = $3 AND cd.shortkey = $4\n                 AND (SELECT max(r.version) FROM case_definition_revisions r\n                      WHERE r.case_definition_id = cd.id) IS NOT DISTINCT FROM $5\n               RETURNING version, timestamp::TEXT AS \"timestamp!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "timestamp!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "821d60f6dd794d1d25dc73c1ab716de2e779350bbe1a38e28c0c45abd2d7078f"
+}

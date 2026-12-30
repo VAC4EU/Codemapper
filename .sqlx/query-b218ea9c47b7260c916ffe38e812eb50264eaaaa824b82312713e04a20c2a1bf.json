@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE((array_agg(umls_cui ORDER BY umls_cui))[1:5], '{}') AS \"examples!\"\n               FROM concepts k\n               WHERE NOT EXISTS (SELECT 1 FROM code_concepts cc WHERE cc.concept_id = k.concept_id)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "b218ea9c47b7260c916ffe38e812eb50264eaaaa824b82312713e04a20c2a1bf"
+}

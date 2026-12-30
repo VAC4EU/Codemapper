@@ -1,0 +1,58 @@
+<div class="content">
+<div class="toolbox">
+  @if (user.admin || role == 'Owner') {
+    <mat-card>
+      <mat-card-header>
+        <h4>Set user role</h4>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field>
+          <mat-label>User</mat-label>
+          <mat-select #addUserRoleName>
+            @for (user of allUsers; track user) {
+              <mat-option value="{{user.username}}">
+                {{user.username}}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Role</mat-label>
+          <mat-select #addUserRoleRole>
+            <mat-option value="">Remove from folder</mat-option>
+            @for (role of rolesDomain(); track role) {
+              <mat-option [value]="role">{{role}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <button mat-raised-button color="primary" [disabled]="!addUserRoleName.value"
+        (click)="addUserRole(addUserRoleName.value, addUserRoleRole.value)">Set</button>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
+<div class="table-container">
+<table mat-table [dataSource]="userRoles">
+  <tr mat-header-row *matHeaderRowDef="['username', 'email', 'role']"></tr>
+  <tr mat-row *matRowDef="let user; columns: ['username', 'email', 'role'];"></tr>
+  <ng-container matColumnDef="username">
+    <th mat-header-cell *matHeaderCellDef>Username</th>
+    <td mat-cell *matCellDef="let userRole">
+      {{userRole.user.username}}
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="email">
+    <th mat-header-cell *matHeaderCellDef>Email</th>
+    <td mat-cell *matCellDef="let userRole">
+      {{userRole.user.email}}
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="role">
+    <th mat-header-cell *matHeaderCellDef>Role</th>
+    <td mat-cell *matCellDef="let userRole">
+      {{userRole.role?.toLowerCase() ?? "-"}}
+    </td>
+  </ng-container>
+</table>
+</div>
+</div>

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n                 SELECT FROM users_projects up\n                 JOIN users u ON u.id = up.user_id\n                 WHERE u.username = $1 AND up.role = 'O'\n               ) AS \"exists!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists!",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "050357c1d9d46655d0ec1ec5d4e76247347d37e10b2970ca06b2be78186c73d4"
+}

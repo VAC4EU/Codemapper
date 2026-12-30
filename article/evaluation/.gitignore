@@ -1,7 +1,0 @@
-*.json
-.redo
-.ipynb_checkpoints
-__pycache__
-do/.comap-cookies
-safeguard.*
-.comap-cookies

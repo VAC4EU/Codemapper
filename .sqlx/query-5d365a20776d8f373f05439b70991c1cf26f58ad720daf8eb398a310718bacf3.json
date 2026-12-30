@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT p.name, up.role AS \"role?\" FROM projects p LEFT JOIN ( SELECT up.* FROM users_projects up JOIN users u ON u.id = up.user_id WHERE u.username = $1 ) up ON up.project_id = p.id WHERE p.status IS DISTINCT FROM 'DELETED'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "role?",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "5d365a20776d8f373f05439b70991c1cf26f58ad720daf8eb398a310718bacf3"
+}

@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.username, COALESCE(u.email, '') AS \"email!\", u.is_admin, up.role AS \"role!\"\n               FROM projects p\n               INNER JOIN users_projects up ON up.project_id = p.id\n               INNER JOIN users u ON u.id = up.user_id\n               WHERE p.name = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "username",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "email!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_admin",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "role!",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "cbab63cf7b45a40719c2baacc38e39f7c5b476c72579504b82fabbf237a4520f"
+}

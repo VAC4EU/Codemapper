@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT c.code_id AS \"code_id!: CodeId\",\n                      c.vocabulary_id AS \"vocabulary_id!: VocabularyId\",\n                      c.code AS \"code!\"\n               FROM UNNEST($1::int4[], $2::text[]) AS t(vocabulary_id, code)\n               JOIN codes c USING (vocabulary_id, code)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "code_id!: CodeId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "vocabulary_id!: VocabularyId",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "code!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4Array",
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "00c59b269861159c3b5c8a6eb697a7be70a802a92bbb9882c7d7c5b67cfe2597"
+}

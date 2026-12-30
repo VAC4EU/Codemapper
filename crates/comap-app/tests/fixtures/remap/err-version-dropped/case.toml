@@ -1,0 +1,4 @@
+description = """
+The server has `2025` and `2024`, but not `2023`.
+"""
+error = "the server has no version 2023 of ICD10CM anymore"

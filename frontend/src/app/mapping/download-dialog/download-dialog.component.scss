@@ -1,0 +1,36 @@
+.inputs {
+    display: flex;
+    flex-direction: column;
+}
+
+.download-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-content {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+}
+
+.select-all {
+    display: flex;
+    justify-content: flex-start;
+    padding: 0 0.5rem;
+}
+
+.options-content {
+    display: flex;
+    flex-direction: column;
+}
+
+mat-panel-title,
+mat-panel-description {
+    white-space: nowrap;
+}
+
+mat-expansion-panel-header {
+    min-width: max-content;
+}

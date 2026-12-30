@@ -1,0 +1,60 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [
+      "narrow",
+      "broad"
+    ],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {
+    "ICD10CM": {
+      "description": null,
+      "custom": false,
+      "versions": [
+        {
+          "version": "2025",
+          "origin": "umls",
+          "release": "2025AA"
+        }
+      ]
+    }
+  },
+  "codes": {
+    "ICD10CM": {
+      "A": {
+        "meanings": [
+          {
+            "enabled": true,
+            "tag": "narrow",
+            "terms": [
+              {
+                "versions": [
+                  "2025"
+                ],
+                "term": "Alpha",
+                "status": "active",
+                "termType": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "concepts": {
+    "C0000001": {
+      "name": "Concept one",
+      "codes": {}
+    }
+  },
+  "unassigned": {
+    "ICD10CM": {
+      "A": [
+        "2025"
+      ]
+    }
+  }
+}

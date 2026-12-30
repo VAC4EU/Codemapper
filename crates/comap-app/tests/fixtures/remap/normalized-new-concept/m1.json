@@ -1,0 +1,59 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [
+      "narrow",
+      "broad"
+    ],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {
+    "ICD10CM": {
+      "description": null,
+      "custom": false,
+      "versions": [
+        {
+          "version": "2024",
+          "origin": "umls",
+          "release": "2024AA"
+        }
+      ]
+    }
+  },
+  "codes": {
+    "ICD10CM": {
+      "P": {
+        "custom": {
+          "enabled": false,
+          "tag": "narrow",
+          "term": "Pi",
+          "versions": [
+            "2024"
+          ]
+        }
+      }
+    }
+  },
+  "concepts": {
+    "C0000001": {
+      "name": "Concept one",
+      "codes": {
+        "ICD10CM": {
+          "P": [
+            {
+              "versions": [
+                "2024"
+              ],
+              "term": null,
+              "termType": null,
+              "retired": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unassigned": {}
+}

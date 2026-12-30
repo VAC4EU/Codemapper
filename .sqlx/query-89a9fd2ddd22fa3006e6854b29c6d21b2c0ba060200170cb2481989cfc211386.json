@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM vocabularies WHERE vocabulary_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "89a9fd2ddd22fa3006e6854b29c6d21b2c0ba060200170cb2481989cfc211386"
+}

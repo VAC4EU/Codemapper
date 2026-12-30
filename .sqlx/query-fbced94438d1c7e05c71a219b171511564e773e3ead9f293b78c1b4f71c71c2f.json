@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) AS \"count!\", COALESCE(array_agg(name), '{}') AS \"examples!\"\n               FROM vocabularies_series\n               WHERE vocabulary_id = $1 AND btrim(COALESCE(description, '')) = ''",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "examples!",
+        "type_info": "TextArray"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "fbced94438d1c7e05c71a219b171511564e773e3ead9f293b78c1b4f71c71c2f"
+}

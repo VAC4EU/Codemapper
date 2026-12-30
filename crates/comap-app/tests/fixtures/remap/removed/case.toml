@@ -1,0 +1,12 @@
+description = """
+The server has the new version `2025`, without `R`.
+
+- Version `2025` added
+- `A` in `2025` too
+- `R` stays in `2024` only
+"""
+
+[changes]
+ICD10CM = [
+    "Removed(2025, R)",
+]

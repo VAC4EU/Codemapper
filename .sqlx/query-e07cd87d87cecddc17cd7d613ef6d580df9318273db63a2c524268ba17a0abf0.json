@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT vl.version\n               FROM vocabularies_latest vl\n               JOIN vocabulary_series USING (vocabulary_series_id)\n               WHERE name = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "e07cd87d87cecddc17cd7d613ef6d580df9318273db63a2c524268ba17a0abf0"
+}

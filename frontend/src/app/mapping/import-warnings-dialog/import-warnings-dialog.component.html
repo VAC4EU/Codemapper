@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>Problems with the import</h2>
+<mat-dialog-content>
+  <ul>
+    @for (warning of data.warnings; track $index) {
+      <li>{{warning}}</li>
+    }
+  </ul>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton [mat-dialog-close]="false">Cancel</button>
+  <button matButton="filled" color="primary" [mat-dialog-close]="true" cdkFocusInitial>Continue</button>
+</mat-dialog-actions>

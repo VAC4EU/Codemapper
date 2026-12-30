@@ -1,0 +1,31 @@
+<menu-banner [projectName]="folderName">
+  <!-- <mat-icon>folder_open</mat-icon> -->
+  {{folderName}}
+  @if (roleLoaded && !userCanEdit) {
+    <mat-icon class="read-only" [matTooltip]="roleDescription(role, userCanEdit)">lock_person</mat-icon>
+  }
+  <span onTheRight>
+    <span matTooltip="Export codelists of the selected mappings (no mappings without revisions, they have to be saved before)">
+      <button (click)="mappings.openDownloadDialog(mappings.selectedFilteredMappings)" [disabled]="!mappings || !mappings.canDownload()" mat-icon-button>
+        <mat-icon>download</mat-icon>
+      </button>
+    </span>
+  </span>
+</menu-banner>
+
+<nav mat-tab-nav-bar [tabPanel]="tabPanel" mat-stretch-tabs="false">
+  <a mat-tab-link [routerLink]="[]" [active]="!showMembers">Mappings</a>
+  <a mat-tab-link [routerLink]="[]" fragment="members" [active]="showMembers">Members (you are {{(role ?? 'not member').toLowerCase()}})</a>
+</nav>
+
+<mat-tab-nav-panel #tabPanel>
+  @if (showMembers) {
+    @if (folderName && user && (user.admin || role)) {
+      <folder-users [folderName]="folderName" [user]="user" [role]="role"></folder-users>
+    }
+  } @else {
+    @if (user && effectiveRole) {
+      <folder-mappings [user]="user" [role]="effectiveRole"></folder-mappings>
+    }
+  }
+</mat-tab-nav-panel>

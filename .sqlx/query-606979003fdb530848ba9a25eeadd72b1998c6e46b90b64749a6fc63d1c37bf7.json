@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT vocabulary_id AS \"vocabulary_id!\", name AS \"series!\", description,\n                      version AS \"version!\", origin AS \"origin!: Json<VocabularyOrigin>\"\n               FROM vocabularies_series\n               WHERE name = ANY($1::text[])\n               ORDER BY name, position",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "vocabulary_id!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "series!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "version!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "origin!: Json<VocabularyOrigin>",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "TextArray"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "606979003fdb530848ba9a25eeadd72b1998c6e46b90b64749a6fc63d1c37bf7"
+}

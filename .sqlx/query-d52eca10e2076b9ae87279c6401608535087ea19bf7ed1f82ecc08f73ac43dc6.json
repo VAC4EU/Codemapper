@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO users_projects (user_id, project_id, role) SELECT u.id, p.id, $1 FROM users u, projects p WHERE u.username = $2 AND p.name = $3 ON CONFLICT (user_id, project_id) DO UPDATE SET role = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bpchar",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d52eca10e2076b9ae87279c6401608535087ea19bf7ed1f82ecc08f73ac43dc6"
+}

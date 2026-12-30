@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.name, up.role AS \"role?\" FROM users u INNER JOIN users_projects up ON up.user_id = u.id INNER JOIN projects p ON p.id = up.project_id WHERE u.username = $1 AND p.status IS DISTINCT FROM 'DELETED'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "role?",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4e5038e35575f4d289f465c59a102923f0ffc2b266d518c2e0aee06733d0be8e"
+}

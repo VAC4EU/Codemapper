@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO case_definitions (project_id, name, status) SELECT p.id, $1, $2 FROM projects p WHERE p.name = $3 RETURNING shortkey",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "shortkey",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f93b195c19dea67f0604e7b95b739a6f30e100e862c1a8c23197633a49b774ef"
+}

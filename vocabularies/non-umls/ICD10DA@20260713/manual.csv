@@ -1,0 +1,346 @@
+code,term,target_vocabulary,target_code,relation,action
+C991,Lokalrecidiv UNS,SNOMEDCT_US@2025_09_01,246455001,,
+R670AA,"Selvhjulpen, Barthel indeks 100: 100 point",SNOMEDCT_US@2025_09_01,32709003,,
+E470,"Undervægt som følge af for lavt kalorieindtag, BMI<18,5",SNOMEDCT_US@2025_09_01,248342006,,
+VRA10,Legemshøjde (cm),SNOMEDCT_US@2025_09_01,1153637007,,
+C991E,Lokalrecidiv i bindevæv,SNOMEDCT_US@2025_09_01,246455001,,
+V0710,Placentavægt 710 gram,SNOMEDCT_US@2025_09_01,169953009,,
+E47,Anden undervægt,SNOMEDCT_US@2025_09_01,248342006,,
+VRA15,Body Mass Index (BMI) (kg/m2),SNOMEDCT_US@2025_09_01,60621009,,
+C991C,Lokalrecidiv i hud,SNOMEDCT_US@2025_09_01,246455001,,
+T899,Nosokomiel infektion,SNOMEDCT_US@2025_09_01,408678008,,
+V0830,Placentavægt 830 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R671A,"Moderat afhængig, Barthel indeks 100: 50-79 point",SNOMEDCT_US@2025_09_01,32709003,,
+Z071B1M,Prænatal eksposition for metadon,SNOMEDCT_US@2025_09_01,711456004,,
+V0740,Placentavægt 740 gram,SNOMEDCT_US@2025_09_01,169953009,,
+V0840,Placentavægt 840 gram,SNOMEDCT_US@2025_09_01,169953009,,
+VRA02,Vægt af organ eller legemsdel (gram),SNOMEDCT_US@2025_09_01,1157294009,,
+C991D,Lokalrecidiv i slimhinde,SNOMEDCT_US@2025_09_01,246455001,,
+R670B,"Selvhjulpen/lettere afhængig, Barthel index 20: 15-20 point",SNOMEDCT_US@2025_09_01,32709003,,
+V0750,Placentavægt 750 gram,SNOMEDCT_US@2025_09_01,169953009,,
+V0820,Placentavægt 820 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R670A,"Selvhjulpen/lett. afhængig, Barthel index 100: 80-100 point",SNOMEDCT_US@2025_09_01,32709003,,
+R671B,"Moderat afhængig, Barthel indeks 20: 10-14 point",SNOMEDCT_US@2025_09_01,32709003,,
+Z071B1P,Prænatal eksposition for andet opioat,SNOMEDCT_US@2025_09_01,711456004,,
+VRA01,Legemsvægt (kg),SNOMEDCT_US@2025_09_01,27113001,,
+V0890,Placentavægt 890 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R673,Fuldstændig afhængig,SNOMEDCT_US@2025_09_01,32709003,,
+V0870,Placentavægt 870 gram,SNOMEDCT_US@2025_09_01,169953009,,
+V0720,Placentavægt 720 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R673B,"Fuldstændig afhængig, Barthel indeks 20: 0-4 point",SNOMEDCT_US@2025_09_01,32709003,,
+R672,Væsentlig afhængig,SNOMEDCT_US@2025_09_01,32709003,,
+Z071B2,Prænatal eksposition for cannabis,SNOMEDCT_US@2025_09_01,711456004,,
+V0880,Placentavægt 880 gram,SNOMEDCT_US@2025_09_01,169953009,,
+V0730,Placentavægt 730 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R673A,"Fuldstændig afhængig, Barthel indeks 100: 0-24 point",SNOMEDCT_US@2025_09_01,32709003,,
+VRK01,Peroperativ blødning (ml),SNOMEDCT_US@2025_09_01,110265006,,
+R672A,"Væsentlig afhængig, Barthel indeks 100: 25-49 point",SNOMEDCT_US@2025_09_01,32709003,,
+V0850,Placentavægt 850 gram,SNOMEDCT_US@2025_09_01,169953009,,
+Z071B1B,Prænatal eksposition for buprenorfin,SNOMEDCT_US@2025_09_01,711456004,,
+V0790,Placentavægt 790 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R672B,"Væsentlig afhængig, Barthel indeks 20: 5-9 point",SNOMEDCT_US@2025_09_01,32709003,,
+V0770,Placentavægt 770 gram,SNOMEDCT_US@2025_09_01,169953009,,
+V0860,Placentavægt 860 gram,SNOMEDCT_US@2025_09_01,169953009,,
+V0800,Placentavægt 800 gram,SNOMEDCT_US@2025_09_01,169953009,,
+Z071B1H,Prænatal eksposition for heroin,SNOMEDCT_US@2025_09_01,711456004,,
+V0780,Placentavægt 780 gram,SNOMEDCT_US@2025_09_01,169953009,,
+R670BB,"Lettere afhængig, Barthel indeks 20: 15-19 point",SNOMEDCT_US@2025_09_01,32709003,,
+V0760,Placentavægt 760 gram,SNOMEDCT_US@2025_09_01,169953009,,
+Z071A,Prænatal eksposition for alkohol,SNOMEDCT_US@2025_09_01,709462001,,
+R671,Moderat afhængig,SNOMEDCT_US@2025_09_01,32709003,,
+V0810,Placentavægt 810 gram,SNOMEDCT_US@2025_09_01,169953009,,
+Z071B1,Prænatal eksposition for opioid,SNOMEDCT_US@2025_09_01,711456004,,
+R670BA,"Selvhjulpen, Barthel indeks 20: 20 point",SNOMEDCT_US@2025_09_01,32709003,,
+Z071B6,Prænatal eksposition for amfetamin,SNOMEDCT_US@2025_09_01,711456004,,
+Z071B4,Prænatal eksposition for barbiturat,SNOMEDCT_US@2025_09_01,711456004,,
+Z071B3,Prænatal eksposition for benzodiazepin,SNOMEDCT_US@2025_09_01,711456004,,
+Z071B,Prænatal eksposition for anden psykoaktiv substans,SNOMEDCT_US@2025_09_01,711456004,,
+Z071B8,Prænatal eksposition for nikotin,SNOMEDCT_US@2025_09_01,711456004,,
+Z071,Prænatal risikofaktor,SNOMEDCT_US@2025_09_01,276445008,,
+Z071B5,Prænatal eksposition for kokain,SNOMEDCT_US@2025_09_01,711456004,,
+A97,Dengue,,,,keep
+A970,Dengue uden advarselstegn,,,,keep
+A971,Dengue med advarselstegn,,,,keep
+A972,Alvorlig Dengue,,,,keep
+A979,Dengue UNS,,,,keep
+B98,Andre infektiøse agentia som årsag til sygdom,,,,keep
+B980,Helicobacter pylori som årsag til sygdom,,,,keep
+B981,Vibrio vulnificus som årsag til sygdom,,,,keep
+C99,Kliniske og parakliniske fund ved kræftsygdom,,,,keep
+O49,Graviditetslængde som hovedindikation f igangsæt af fødsel,,,,keep
+O499,Graviditetslængde som hovedindikation f igangsæt af fødsel,,,,keep
+R67,Fund ved vurdering af generel funktionsevne,,,,keep
+R670,Selvhjulpen eller lettere afhængig,,,,keep
+R679,Generelt nedsat funktionsevne UNS,,,,keep
+T89,Infektioner opstået ifm sygehusbehandling,,,,keep
+V0000,Måling af placentavægt foreligger ikke,,,,keep
+V0120,Placentavægt 120 gram,,,,keep
+V0130,Placentavægt 130 gram,,,,keep
+V0140,Placentavægt 140 gram,,,,keep
+V0150,Placentavægt 150 gram,,,,keep
+V0160,Placentavægt 160 gram,,,,keep
+V0170,Placentavægt 170 gram,,,,keep
+V0180,Placentavægt 180 gram,,,,keep
+V0220,Placentavægt 220 gram,,,,keep
+V0230,Placentavægt 230 gram,,,,keep
+V0240,Placentavægt 240 gram,,,,keep
+V0250,Placentavægt 250 gram,,,,keep
+V0260,Placentavægt 260 gram,,,,keep
+V0270,Placentavægt 270 gram,,,,keep
+V0280,Placentavægt 280 gram,,,,keep
+V0320,Placentavægt 320 gram,,,,keep
+V0330,Placentavægt 330 gram,,,,keep
+V0340,Placentavægt 340 gram,,,,keep
+V0350,Placentavægt 350 gram,,,,keep
+V0360,Placentavægt 360 gram,,,,keep
+V0370,Placentavægt 370 gram,,,,keep
+V0380,Placentavægt 380 gram,,,,keep
+V0420,Placentavægt 420 gram,,,,keep
+V0430,Placentavægt 430 gram,,,,keep
+V0440,Placentavægt 440 gram,,,,keep
+V0450,Placentavægt 450 gram,,,,keep
+V0460,Placentavægt 460 gram,,,,keep
+V0470,Placentavægt 470 gram,,,,keep
+V0480,Placentavægt 480 gram,,,,keep
+V0520,Placentavægt 520 gram,,,,keep
+V0530,Placentavægt 530 gram,,,,keep
+V0540,Placentavægt 540 gram,,,,keep
+V0550,Placentavægt 550 gram,,,,keep
+V0560,Placentavægt 560 gram,,,,keep
+V0570,Placentavægt 570 gram,,,,keep
+V0580,Placentavægt 580 gram,,,,keep
+V0620,Placentavægt 620 gram,,,,keep
+V0630,Placentavægt 630 gram,,,,keep
+V0640,Placentavægt 640 gram,,,,keep
+V0650,Placentavægt 650 gram,,,,keep
+V0660,Placentavægt 660 gram,,,,keep
+V0670,Placentavægt 670 gram,,,,keep
+V0680,Placentavægt 680 gram,,,,keep
+V0700,Placentavægt 700 gram,,,,keep
+V0910,Placentavægt 910 gram,,,,keep
+V0930,Placentavægt 930 gram,,,,keep
+V0940,Placentavægt 940 gram,,,,keep
+V0950,Placentavægt 950 gram,,,,keep
+V0960,Placentavægt 960 gram,,,,keep
+V0970,Placentavægt 970 gram,,,,keep
+V0980,Placentavægt 980 gram,,,,keep
+V0990,Placentavægt 990 gram,,,,keep
+V1000,Placentavægt 1000 gram,,,,keep
+V1010,Placentavægt 1010 gram,,,,keep
+V1020,Placentavægt 1020 gram,,,,keep
+V1030,Placentavægt 1030 gram,,,,keep
+V1040,Placentavægt 1040 gram,,,,keep
+V1050,Placentavægt 1050 gram,,,,keep
+V1060,Placentavægt 1060 gram,,,,keep
+V1070,Placentavægt 1070 gram,,,,keep
+V1080,Placentavægt 1080 gram,,,,keep
+V1090,Placentavægt 1090 gram,,,,keep
+V1100,Placentavægt 1100 gram,,,,keep
+V1110,Placentavægt 1110 gram,,,,keep
+V1120,Placentavægt 1120 gram,,,,keep
+V1130,Placentavægt 1130 gram,,,,keep
+V1140,Placentavægt 1140 gram,,,,keep
+V1150,Placentavægt 1150 gram,,,,keep
+V1160,Placentavægt 1160 gram,,,,keep
+V1170,Placentavægt 1170 gram,,,,keep
+V1180,Placentavægt 1180 gram,,,,keep
+V1190,Placentavægt 1190 gram,,,,keep
+V1200,Placentavægt 1200 gram,,,,keep
+V1210,Placentavægt 1210 gram,,,,keep
+V1220,Placentavægt 1220 gram,,,,keep
+V1230,Placentavægt 1230 gram,,,,keep
+V1240,Placentavægt 1240 gram,,,,keep
+V1250,Placentavægt 1250 gram,,,,keep
+V1260,Placentavægt 1260 gram,,,,keep
+V1270,Placentavægt 1270 gram,,,,keep
+V1280,Placentavægt 1280 gram,,,,keep
+V1290,Placentavægt 1290 gram,,,,keep
+V1300,Placentavægt 1300 gram,,,,keep
+V1310,Placentavægt 1310 gram,,,,keep
+V1320,Placentavægt 1320 gram,,,,keep
+V1330,Placentavægt 1330 gram,,,,keep
+V1340,Placentavægt 1340 gram,,,,keep
+V1350,Placentavægt 1350 gram,,,,keep
+V1360,Placentavægt 1360 gram,,,,keep
+V1370,Placentavægt 1370 gram,,,,keep
+V1380,Placentavægt 1380 gram,,,,keep
+V1390,Placentavægt 1390 gram,,,,keep
+V1400,Placentavægt 1400 gram,,,,keep
+V1410,Placentavægt 1410 gram,,,,keep
+V1420,Placentavægt 1420 gram,,,,keep
+V1430,Placentavægt 1430 gram,,,,keep
+V1440,Placentavægt 1440 gram,,,,keep
+V1450,Placentavægt 1450 gram,,,,keep
+V1460,Placentavægt 1460 gram,,,,keep
+V1470,Placentavægt 1470 gram,,,,keep
+V1480,Placentavægt 1480 gram,,,,keep
+V1490,Placentavægt 1490 gram,,,,keep
+V1500,Placentavægt 1500 gram,,,,keep
+V1510,Placentavægt 1510 gram,,,,keep
+V1520,Placentavægt 1520 gram,,,,keep
+V1530,Placentavægt 1530 gram,,,,keep
+V1540,Placentavægt 1540 gram,,,,keep
+V1550,Placentavægt 1550 gram,,,,keep
+V1560,Placentavægt 1560 gram,,,,keep
+V1570,Placentavægt 1570 gram,,,,keep
+V1580,Placentavægt 1580 gram,,,,keep
+V1590,Placentavægt 1590 gram,,,,keep
+V1600,Placentavægt 1600 gram,,,,keep
+V1610,Placentavægt 1610 gram,,,,keep
+V1620,Placentavægt 1620 gram,,,,keep
+V1630,Placentavægt 1630 gram,,,,keep
+V1640,Placentavægt 1640 gram,,,,keep
+V1650,Placentavægt 1650 gram,,,,keep
+V1660,Placentavægt 1660 gram,,,,keep
+V1670,Placentavægt 1670 gram,,,,keep
+V1680,Placentavægt 1680 gram,,,,keep
+V1690,Placentavægt 1690 gram,,,,keep
+V1700,Placentavægt 1700 gram,,,,keep
+V1710,Placentavægt 1710 gram,,,,keep
+V1720,Placentavægt 1720 gram,,,,keep
+V1730,Placentavægt 1730 gram,,,,keep
+V1740,Placentavægt 1740 gram,,,,keep
+V1750,Placentavægt 1750 gram,,,,keep
+V1760,Placentavægt 1760 gram,,,,keep
+V1770,Placentavægt 1770 gram,,,,keep
+V1780,Placentavægt 1780 gram,,,,keep
+V1790,Placentavægt 1790 gram,,,,keep
+V1800,Placentavægt 1800 gram,,,,keep
+V1810,Placentavægt 1810 gram,,,,keep
+V1820,Placentavægt 1820 gram,,,,keep
+V1830,Placentavægt 1830 gram,,,,keep
+V1840,Placentavægt 1840 gram,,,,keep
+V1850,Placentavægt 1850 gram,,,,keep
+V1860,Placentavægt 1860 gram,,,,keep
+V1870,Placentavægt 1870 gram,,,,keep
+V1880,Placentavægt 1880 gram,,,,keep
+V1890,Placentavægt 1890 gram,,,,keep
+V1930,Placentavægt 1930 gram,,,,keep
+V1970,Placentavægt 1970 gram,,,,keep
+V1980,Placentavægt 1980 gram,,,,keep
+V1990,Placentavægt 1990 gram,,,,keep
+V2000,Placentavægt 2000 gram,,,,keep
+V2010,Placentavægt 2010 gram,,,,keep
+V2020,Placentavægt 2020 gram,,,,keep
+V2030,Placentavægt 2030 gram,,,,keep
+V2040,Placentavægt 2040 gram,,,,keep
+V2050,Placentavægt 2050 gram,,,,keep
+V2060,Placentavægt 2060 gram,,,,keep
+V2070,Placentavægt 2070 gram,,,,keep
+V2080,Placentavægt 2080 gram,,,,keep
+V2090,Placentavægt 2090 gram,,,,keep
+V2100,Placentavægt 2100 gram,,,,keep
+V2110,Placentavægt 2110 gram,,,,keep
+V2120,Placentavægt 2120 gram,,,,keep
+V2130,Placentavægt 2130 gram,,,,keep
+V2140,Placentavægt 2140 gram,,,,keep
+V2150,Placentavægt 2150 gram,,,,keep
+V2160,Placentavægt 2160 gram,,,,keep
+V2170,Placentavægt 2170 gram,,,,keep
+V2180,Placentavægt 2180 gram,,,,keep
+V2190,Placentavægt 2190 gram,,,,keep
+V2200,Placentavægt 2200 gram,,,,keep
+V2210,Placentavægt 2210 gram,,,,keep
+V2220,Placentavægt 2220 gram,,,,keep
+V2230,Placentavægt 2230 gram,,,,keep
+V2240,Placentavægt 2240 gram,,,,keep
+V2250,Placentavægt 2250 gram,,,,keep
+V2260,Placentavægt 2260 gram,,,,keep
+V2270,Placentavægt 2270 gram,,,,keep
+V2280,Placentavægt 2280 gram,,,,keep
+V2290,Placentavægt 2290 gram,,,,keep
+V2300,Placentavægt 2300 gram,,,,keep
+V2310,Placentavægt 2310 gram,,,,keep
+V2320,Placentavægt 2320 gram,,,,keep
+V2330,Placentavægt 2330 gram,,,,keep
+V2340,Placentavægt 2340 gram,,,,keep
+V2350,Placentavægt 2350 gram,,,,keep
+V2360,Placentavægt 2360 gram,,,,keep
+V2370,Placentavægt 2370 gram,,,,keep
+V2380,Placentavægt 2380 gram,,,,keep
+V2390,Placentavægt 2390 gram,,,,keep
+V2400,Placentavægt 2400 gram,,,,keep
+V2410,Placentavægt 2410 gram,,,,keep
+V2420,Placentavægt 2420 gram,,,,keep
+V2430,Placentavægt 2430 gram,,,,keep
+V2440,Placentavægt 2440 gram,,,,keep
+V2450,Placentavægt 2450 gram,,,,keep
+V2460,Placentavægt 2460 gram,,,,keep
+V2470,Placentavægt 2470 gram,,,,keep
+V2480,Placentavægt 2480 gram,,,,keep
+V2490,Placentavægt 2490 gram,,,,keep
+V2500,Placentavægt 2500 gram,,,,keep
+V2510,Placentavægt 2510 gram,,,,keep
+V2520,Placentavægt 2520 gram,,,,keep
+V2530,Placentavægt 2530 gram,,,,keep
+V2540,Placentavægt 2540 gram,,,,keep
+V2550,Placentavægt 2550 gram,,,,keep
+V2560,Placentavægt 2560 gram,,,,keep
+V2570,Placentavægt 2570 gram,,,,keep
+V2580,Placentavægt 2580 gram,,,,keep
+V2590,Placentavægt 2590 gram,,,,keep
+V2600,Placentavægt 2600 gram,,,,keep
+V2610,Placentavægt 2610 gram,,,,keep
+V2620,Placentavægt 2620 gram,,,,keep
+V2630,Placentavægt 2630 gram,,,,keep
+V2640,Placentavægt 2640 gram,,,,keep
+V2650,Placentavægt 2650 gram,,,,keep
+V2660,Placentavægt 2660 gram,,,,keep
+V2670,Placentavægt 2670 gram,,,,keep
+V2680,Placentavægt 2680 gram,,,,keep
+V2690,Placentavægt 2690 gram,,,,keep
+V2700,Placentavægt 2700 gram,,,,keep
+V2710,Placentavægt 2710 gram,,,,keep
+V2720,Placentavægt 2720 gram,,,,keep
+V2730,Placentavægt 2730 gram,,,,keep
+V2740,Placentavægt 2740 gram,,,,keep
+V2750,Placentavægt 2750 gram,,,,keep
+V2760,Placentavægt 2760 gram,,,,keep
+V2770,Placentavægt 2770 gram,,,,keep
+V2780,Placentavægt 2780 gram,,,,keep
+V2790,Placentavægt 2790 gram,,,,keep
+V2800,Placentavægt 2800 gram,,,,keep
+V2810,Placentavægt 2810 gram,,,,keep
+V2820,Placentavægt 2820 gram,,,,keep
+V2830,Placentavægt 2830 gram,,,,keep
+V2840,Placentavægt 2840 gram,,,,keep
+V2850,Placentavægt 2850 gram,,,,keep
+V2860,Placentavægt 2860 gram,,,,keep
+V2870,Placentavægt 2870 gram,,,,keep
+V2880,Placentavægt 2880 gram,,,,keep
+V2890,Placentavægt 2890 gram,,,,keep
+V2930,Placentavægt 2930 gram,,,,keep
+V2970,Placentavægt 2970 gram,,,,keep
+V2980,Placentavægt 2980 gram,,,,keep
+V2990,Placentavægt 2990 gram,,,,keep
+V3000,Placentavægt 3000 gram eller derover,,,,keep
+VA00,Apgar 5'=0,,,,keep
+VA01,Apgar 5'=1,,,,keep
+VA02,Apgar 5'=2,,,,keep
+VA03,Apgar 5'=3,,,,keep
+VA04,Apgar 5'=4,,,,keep
+VA05,Apgar 5'=5,,,,keep
+VA06,Apgar 5'=6,,,,keep
+VA07,Apgar 5'=7,,,,keep
+VA08,Apgar 5'=8,,,,keep
+VA09,Apgar 5'=9,,,,keep
+VA10,Apgar 5'=10,,,,keep
+VAXX,"Apgar 5'=""uoplyst""",,,,keep
+VRA03,Vægt af væv eller vævsstykke (gram),,,,keep
+VRB01,"Tobaksforbrug, antal cigaretter per dag",,,,keep
+VRB02,"Tobaksforbrug, antal gram tobak per dag",,,,keep
+VRB50,"Alkoholforbrug, antal genstande per dag",,,,keep
+VRB51,"Alkoholforbrug, antal genstande per uge",,,,keep
+Z06,Undersøgelsesresultater vedrørende helbredstilstand,,,,keep
+Z061,Undersøgelsesresultater vedr fjernmetastaser,,,,keep
+Z061A,Ingen fjernmetastaser påvist,,,,keep
+Z061B,Metastase status ikke afklaret,,,,keep
+Z062,Undersøgelsesresultater vedr lymfeknudemetastaser,,,,keep
+Z062A,Ingen lymfeknudemetastaser påvist,,,,keep
+Z062B,Lymfeknude status ikke afklaret,,,,keep
+Z063,Undersøgelsesresultater vedr lokalrecidiv ved kræftsygdom,,,,keep
+Z063A,Intet lokalrecidiv påvist,,,,keep
+Z063B,Lokalrecidiv status ikke afklaret,,,,keep
+Z063C,Lokalrecidiv status ikke relevant,,,,keep
+Z07,Sundhedsfagligt vurderet risiko for sygdom eller tilstand,,,,keep
+Z079,Risiko for sygdom eller tilstand UNS,,,,keep

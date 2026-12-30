@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT state AS \"state!\" FROM case_definitions WHERE shortkey = $1 AND state <> ''",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "state!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "58bc6d462498ceb3a3f561f13e321f6f351e24d0c3ea648a35ab590e6ef0e70e"
+}

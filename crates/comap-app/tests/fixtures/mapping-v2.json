@@ -1,0 +1,256 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [
+      "narrow",
+      "broad"
+    ],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {
+    "ICD10": {
+      "description": null,
+      "custom": false,
+      "versions": [
+        {
+          "version": "2019",
+          "origin": "non-umls",
+          "revision": 1
+        },
+        {
+          "version": "1998",
+          "origin": "umls",
+          "release": "2025AB"
+        }
+      ]
+    },
+    "LOCAL": {
+      "description": "Local hospital codes",
+      "custom": true,
+      "versions": [
+        {
+          "version": "1",
+          "origin": "custom"
+        }
+      ]
+    }
+  },
+  "codes": {
+    "ICD10": {
+      "A00.0": {
+        "meanings": [
+          {
+            "enabled": true,
+            "tag": "narrow",
+            "terms": [
+              {
+                "versions": [
+                  "2019",
+                  "1998"
+                ],
+                "term": "Cholera due to Vibrio cholerae 01, biovar cholerae",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          }
+        ]
+      },
+      "A00.9": {
+        "meanings": [
+          {
+            "enabled": true,
+            "tag": "broad",
+            "terms": [
+              {
+                "versions": [
+                  "2019"
+                ],
+                "term": "Cholera, unspecified",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          },
+          {
+            "enabled": true,
+            "tag": null,
+            "terms": [
+              {
+                "versions": [
+                  "1998"
+                ],
+                "term": "Cholera, unspecified",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          }
+        ]
+      },
+      "X1": {
+        "meanings": [
+          {
+            "enabled": true,
+            "tag": null,
+            "terms": [
+              {
+                "versions": [
+                  "2019"
+                ],
+                "term": "Cholera, other specified",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          }
+        ],
+        "custom": {
+          "enabled": true,
+          "tag": null,
+          "term": "Cholera, local variant",
+          "versions": [
+            "1998"
+          ]
+        }
+      },
+      "H54.1": {
+        "meanings": [
+          {
+            "enabled": false,
+            "tag": null,
+            "terms": [
+              {
+                "versions": [
+                  "2019"
+                ],
+                "term": "Severe visual impairment, binocular",
+                "status": "active",
+                "termType": "preferred"
+              },
+              {
+                "versions": [
+                  "1998"
+                ],
+                "term": "Blindness, one eye, low vision other eye",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "LOCAL": {
+      "CHOL": {
+        "custom": {
+          "enabled": true,
+          "tag": null,
+          "term": "Cholera",
+          "versions": [
+            "1"
+          ]
+        }
+      }
+    }
+  },
+  "concepts": {
+    "C0494021": {
+      "name": "Cholera due to Vibrio cholerae 01, biovar cholerae",
+      "codes": {
+        "ICD10": {
+          "A00.0": [
+            {
+              "versions": [
+                "1998"
+              ],
+              "term": "Cholera due to Vibrio cholerae 01, biovar cholerae",
+              "termType": "preferred",
+              "retired": false
+            }
+          ],
+          "X1": [
+            {
+              "versions": [
+                "2019"
+              ],
+              "term": "Cholera, other specified",
+              "termType": "preferred",
+              "retired": false
+            },
+            {
+              "versions": [
+                "1998"
+              ],
+              "term": null,
+              "termType": null,
+              "retired": false
+            }
+          ]
+        },
+        "LOCAL": {
+          "CHOL": [
+            {
+              "versions": [
+                "1"
+              ],
+              "term": null,
+              "termType": null,
+              "retired": false
+            }
+          ]
+        }
+      }
+    },
+    "C4552392": {
+      "name": "Classical cholera",
+      "codes": {
+        "ICD10": {
+          "A00.0": [
+            {
+              "versions": [
+                "2019"
+              ],
+              "term": "Cholera due to Vibrio cholerae 01, biovar cholerae",
+              "termType": "preferred",
+              "retired": false
+            }
+          ],
+          "A00.9": [
+            {
+              "versions": [
+                "2019"
+              ],
+              "term": "Cholera, unspecified",
+              "termType": "preferred",
+              "retired": false
+            }
+          ],
+          "X1": [
+            {
+              "versions": [
+                "2019"
+              ],
+              "term": "Cholera, other specified",
+              "termType": "preferred",
+              "retired": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unassigned": {
+    "ICD10": {
+      "A00.9": [
+        "1998"
+      ],
+      "H54.1": [
+        "2019",
+        "1998"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE case_definitions SET status = 'DELETED' WHERE shortkey = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1c2477d5878776c34e3f87da1edada8be0980306303e4ab1e277540219a96beb"
+}

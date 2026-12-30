@@ -1,0 +1,125 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [
+      "narrow",
+      "broad"
+    ],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {
+    "ICD10CM": {
+      "description": null,
+      "custom": false,
+      "versions": [
+        {
+          "version": "2025",
+          "origin": "umls",
+          "release": "2025AA"
+        },
+        {
+          "version": "2024",
+          "origin": "umls",
+          "release": "2024AA"
+        }
+      ]
+    }
+  },
+  "codes": {
+    "ICD10CM": {
+      "A": {
+        "meanings": [
+          {
+            "enabled": true,
+            "tag": null,
+            "terms": [
+              {
+                "versions": [
+                  "2025"
+                ],
+                "term": "Alpha",
+                "status": "obsolete",
+                "termType": "obsolete"
+              },
+              {
+                "versions": [
+                  "2024"
+                ],
+                "term": "Alpha",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          }
+        ]
+      },
+      "B": {
+        "meanings": [
+          {
+            "enabled": true,
+            "tag": null,
+            "terms": [
+              {
+                "versions": [
+                  "2025",
+                  "2024"
+                ],
+                "term": "Beta",
+                "status": "active",
+                "termType": "preferred"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "concepts": {
+    "C0000001": {
+      "name": "Concept one",
+      "codes": {
+        "ICD10CM": {
+          "A": [
+            {
+              "versions": [
+                "2025"
+              ],
+              "term": "Alpha",
+              "termType": "obsolete",
+              "retired": false
+            },
+            {
+              "versions": [
+                "2024"
+              ],
+              "term": "Alpha",
+              "termType": "preferred",
+              "retired": false
+            }
+          ],
+          "B": [
+            {
+              "versions": [
+                "2025"
+              ],
+              "term": "Beta, former name",
+              "termType": "synonym",
+              "retired": true
+            },
+            {
+              "versions": [
+                "2024"
+              ],
+              "term": "Beta",
+              "termType": "preferred",
+              "retired": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unassigned": {}
+}

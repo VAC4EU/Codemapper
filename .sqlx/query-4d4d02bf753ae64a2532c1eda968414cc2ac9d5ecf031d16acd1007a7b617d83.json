@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pcd.case_definition_shortkey AS \"shortkey!\"\n               FROM projects_case_definitions pcd\n               LEFT JOIN case_definition_latest_revision r USING (case_definition_id)\n               WHERE (r.mapping IS NOT NULL AND r.mapping ->> 'formatVersion' IS DISTINCT FROM $1\n                      OR r.mapping IS NULL\n                         AND pcd.case_definition_id IN (SELECT id FROM case_definitions WHERE state <> ''))\n                 AND ($2::TEXT IS NULL OR pcd.project_name = $2)\n               ORDER BY pcd.project_name, pcd.case_definition_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "shortkey!",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "4d4d02bf753ae64a2532c1eda968414cc2ac9d5ecf031d16acd1007a7b617d83"
+}

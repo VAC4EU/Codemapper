@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT mapping_name AS \"mapping_name!\", project_name AS \"project_name!\",\n                 mapping_status, mapping_meta::TEXT AS \"mapping_meta!\",\n                 mapping_description AS \"mapping_description!\"\n               FROM projects_mappings_shortkey WHERE mapping_shortkey = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "mapping_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "project_name!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "mapping_status",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "mapping_meta!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "mapping_description!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      null,
+      true
+    ]
+  },
+  "hash": "ddb1ce3353aa9815bb9d130a87f5559787ca0f01c3ad141d356eac624fc749cc"
+}

@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pcd.case_definition_shortkey AS \"shortkey!\", r.version AS \"version!\",\n                 r.timestamp::TEXT AS \"timestamp!\", u.username, r.summary AS \"summary!\"\n               FROM projects_case_definitions pcd\n               INNER JOIN case_definition_latest_revision r ON pcd.case_definition_id = r.case_definition_id\n               INNER JOIN users u ON u.id = r.user_id\n               WHERE pcd.project_name = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "shortkey!",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "version!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "timestamp!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "username",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 4,
+        "name": "summary!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      null,
+      false,
+      true
+    ]
+  },
+  "hash": "bb768e538db1aeebed35be44055f39611ae339f4e5ce1867177584ae77f6afd8"
+}

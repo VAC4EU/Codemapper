@@ -1,0 +1,4 @@
+description = """
+Same version `2024`, without the regular code `A`.
+"""
+error = "ICD10CM A is not in version 2024 on the server anymore"

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cd.name, cd.meta::TEXT AS \"meta_json!\"\n               FROM case_definitions cd\n               JOIN projects p ON p.id = cd.project_id\n               WHERE cd.shortkey = $1 AND p.name = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "meta_json!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "df89d8d40e3a450b5f66b3071740727f70eda71c8d74112b82ba703687b46e6c"
+}

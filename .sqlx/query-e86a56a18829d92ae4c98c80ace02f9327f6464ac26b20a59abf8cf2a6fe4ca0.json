@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE case_definitions SET description = $1 WHERE shortkey = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e86a56a18829d92ae4c98c80ace02f9327f6464ac26b20a59abf8cf2a6fe4ca0"
+}

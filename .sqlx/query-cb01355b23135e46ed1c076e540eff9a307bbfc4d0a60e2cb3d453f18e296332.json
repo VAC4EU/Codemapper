@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE case_definitions SET meta = $1::TEXT::jsonb WHERE shortkey = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cb01355b23135e46ed1c076e540eff9a307bbfc4d0a60e2cb3d453f18e296332"
+}

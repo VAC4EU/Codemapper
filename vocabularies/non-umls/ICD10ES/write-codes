@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+
+DOWNLOAD_FILE="Diagnósticos Tabla de Referencia CIE10ES 2026.xlsx"
+URL=https://www.eciemaps.sanidad.gob.es/document/download/Diagn%C3%B3sticos%20Tabla%20de%20Referencia%20CIE10ES%202026.xlsx
+
+[ -f "$DOWNLOAD_FILE" ] || curl --output "$DOWNLOAD_FILE" "$URL"
+
+uvx --with fastexcel --with polars python normalize.py "$DOWNLOAD_FILE" codes.csv

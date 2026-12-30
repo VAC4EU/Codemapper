@@ -1,0 +1,12 @@
+description = """
+Version `2024` is from release `2025AA` on the server, which adds `B` to
+`C0000001`.
+
+- Version `2024`: release `2024AA` → `2025AA`
+- `B` added in `2024` to `C0000001`, enabled
+"""
+
+[changes]
+ICD10CM = [
+    "Added(2024, B)",
+]

@@ -1,0 +1,64 @@
+:host {
+  display: flex;
+}
+
+mat-card {
+  flex: 1;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+
+  button {
+    white-space: nowrap;
+    flex: none;
+  }
+}
+
+.filter-text {
+  width: 8em;
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    margin-bottom: 0;
+  }
+}
+
+.clear-button {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  & > *[role=img] {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+  }
+
+  ::ng-deep .mat-mdc-button-touch-target {
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+::ng-deep .filter-card-menu {
+  max-width: 40em !important;
+  padding: 0 1em;
+
+  .facet {
+    margin-bottom: 1em;
+  }
+
+  .facet-label {
+    font-weight: 500;
+    margin-bottom: 0.3em;
+  }
+
+  .no-tag {
+    font-style: italic;
+  }
+}

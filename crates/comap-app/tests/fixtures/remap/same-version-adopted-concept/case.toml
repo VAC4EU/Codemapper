@@ -1,0 +1,13 @@
+description = """
+Same version `2025`, where the unassigned `A` is in the adopted concept
+`C0000002`, with `B`.
+
+- `A` in `C0000002`, with its state (enabled, narrow)
+- `C0000002` added, with `B` disabled
+"""
+
+[changes]
+ICD10CM = [
+    "Moved(2025, A)",
+    "Added(2025, B)",
+]

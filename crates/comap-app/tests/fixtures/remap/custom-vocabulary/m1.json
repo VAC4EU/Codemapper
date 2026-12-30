@@ -1,0 +1,58 @@
+{
+  "formatVersion": "2",
+  "meta": {
+    "allowedTags": [
+      "narrow",
+      "broad"
+    ],
+    "ignoreTermTypes": [],
+    "ignoreSemanticTypes": [],
+    "includeDescendants": false
+  },
+  "vocabularies": {
+    "LOCAL": {
+      "description": null,
+      "custom": true,
+      "versions": [
+        {
+          "version": "1",
+          "origin": "custom"
+        }
+      ]
+    }
+  },
+  "codes": {
+    "LOCAL": {
+      "L1": {
+        "custom": {
+          "enabled": true,
+          "tag": null,
+          "term": "Local one",
+          "versions": [
+            "1"
+          ]
+        }
+      }
+    }
+  },
+  "concepts": {
+    "C0000001": {
+      "name": "Concept one",
+      "codes": {
+        "LOCAL": {
+          "L1": [
+            {
+              "versions": [
+                "1"
+              ],
+              "term": null,
+              "termType": null,
+              "retired": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "unassigned": {}
+}

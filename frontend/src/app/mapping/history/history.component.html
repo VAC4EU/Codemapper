@@ -1,0 +1,34 @@
+<div class="page-content">
+  <table id="versions-table">
+    <thead>
+      <tr>
+        <th>Version</th>
+        <th>Author</th>
+        <th>Timestamp</th>
+        <th>Summary</th>
+        <th class="column-button"></th>
+        <th class="column-button"></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (rev of revisions; track rev) {
+        <tr>
+          <td>{{rev.version}}@if (rev.version == latestVersion) {
+            <span> (current)</span>
+          }</td>
+          <td><span class="author">{{rev.author}}</span></td>
+          <td><span class="timestamp" matTooltip="{{rev.timestamp|date:'medium'}}">{{rev.timestamp | date:'mediumDate'}}</span></td>
+          <td><span matTooltip="{{rev.summary}}" matTooltipClass="pre-line-tooltip">{{firstLine(rev.summary)}}</span></td>
+          <td class="column-button" matTooltip="Show the summary of the revision">
+            <button mat-icon-button (click)="openSummaryDialog(rev)"><mat-icon>article</mat-icon></button>
+          </td>
+          <td class="column-button" matTooltip="Download the code lists at this revision of the mapping">
+            @if (userCanDownload) {
+              <button mat-icon-button (click)="openDownloadDialog(rev.version)"><mat-icon>download</mat-icon></button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

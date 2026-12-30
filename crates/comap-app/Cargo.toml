@@ -1,0 +1,24 @@
+[package]
+name = "comap-app"
+version.workspace = true
+edition.workspace = true
+description = "Application data backend: access to the database `comap-app`, which contains mappings, revisions, folders and users."
+
+[features]
+openapi = ["dep:utoipa", "comap-codes/openapi", "comap-shared/openapi"]
+
+[dependencies]
+comap-codes.workspace = true
+comap-shared.workspace = true
+
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_path_to_error.workspace = true
+sqlx.workspace = true
+tracing.workspace = true
+ts-rs.workspace = true
+utoipa = { workspace = true, optional = true }
+
+[dev-dependencies]
+toml.workspace = true

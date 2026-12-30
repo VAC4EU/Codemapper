@@ -1,5 +1,3 @@
-[//]: # (pandoc -i NEWS.md -o src/main/frontend/src/app/mapping/news-view/news-view.component.html)
-   
 <menu-banner>
   <!-- <mat-icon>notifications</mat-icon> -->
   CodeMapper: News
@@ -7,6 +5,18 @@
 </menu-banner>
 
 <section class="center-content">
+
+December 30, 2026
+-------
+
+- new backend: support multiple vocabulary versions, improve support for
+  non-UMLS vocabularies and for codes that are not (yet) assigned to a concept
+- improve and correct remap: handle multiple vocabulary versions, move (custom)
+  codes to concepts when they become assigned
+- exported codelists: added vocabulary versions and the full list of associated
+  concepts, fix export of unassigned codes
+- codes without assigned concept are not displayed under "Concepts" anymore, but
+  only under "Codes"
 
 August 31, 2026
 ---

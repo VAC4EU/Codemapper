@@ -1,0 +1,51 @@
+@use '@angular/material' as mat;
+
+.table-container {
+  height: calc(100vh - 15em);
+  overflow: auto;
+}
+
+table {
+  width: auto;
+}
+
+div.name {
+  max-width: 35em;
+}
+
+div.projects {
+  max-width: 15em;
+}
+
+.row-link:hover {
+  background-color: rgba(0, 0, 0, .05);
+  cursor: pointer;
+}
+
+.column-filter-indicator {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button.mat-button {
+  height: 40px;
+}
+
+.content {
+  width: fit-content;
+  max-width: calc(100% - 2em);
+  margin: 0 1em;
+}
+
+.toolbox {
+  margin: .75em 0;
+  width: max-content;
+  max-width: 100%;
+}
