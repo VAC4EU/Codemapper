@@ -11,9 +11,12 @@ The CodeMapper web application is available at <https://codemapper.vac4eu.org/>.
 More details about the background, implementation, and effectiveness of the
 approach are documented in our article:
 
-> Sima Mohammadi et al.: Developing and harmonising codelists for
-> multi-database studies: A scalable application of the VAC4EU
-> CodeMapper platform (submitted)
+>  Mohammadi S, Riera-Arnau J, Becker BFH, Duran CE, Rebordosa C, Fortuny J,
+>  Arana A, Ehrenstein V, Girardi A, Hyeraci G, Roberto G, Hoxhaj V, Andaur
+>  Navarro CL, Gutierrez L, Margulis AV, Aurelius T, Morris DE, Martin S, Weibel
+>  D, Sturkenboom MCJM: Developing and harmonising codelists for multi-database
+>  studies: A scalable application of the VAC4EU CodeMapper platform. medRxiv
+>  2026.12.24.26371415; doi: https://doi.org/10.64898/2026.12.24.26371415
 
 > Becker BFH, Avillach P, Romio S, van Mulligen EM, Weibel D, Sturkenboom MCJM, Kors J:
 > CodeMapper: Semi-automatic coding of case definitions. A contribution from the ADVANCE
