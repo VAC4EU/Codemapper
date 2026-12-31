@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+env:
+  SQLX_OFFLINE: "true"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: make test
+      - run: make export-ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ts-bindings
+          path: frontend/src/app/mapping/generated
+          retention-days: 1
+
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: make comap-release comap-server-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comap-linux-x86_64
+          path: |
+            target/release/comap
+            target/release/comap-server
+
+  frontend:
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ts-bindings
+          path: frontend/src/app/mapping/generated
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: PATH=$PWD/node_modules/.bin:$PATH make dist-codemapper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend
+          path: frontend/dist-codemapper
+
+  non-umls:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vocabularies/non-umls/lib
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run pytest

@@ -38,8 +38,16 @@ news:
 comap-server-release:
 	cargo build --release --bin comap-server
 
+.PHONY: comap-release
+comap-release:
+	cargo build --release --bin comap
+
 check:
 	cargo check
+
+.PHONY: test
+test:
+	cargo test --workspace
 
 # Every vocabulary of vocabularies/{umls,non-umls}.csv the database does not have yet or has
 # from other inputs. The
